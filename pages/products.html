@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description"
+        content="Browse our collection of Atta Chakki machines, LED TVs, Smart TVs, and repair services at R K Electronics" />
+    <meta name="keywords" content="atta chakki, LED TV, smart TV, products, Darbhanga, Biraul" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Products - R K Electronics" />
+    <meta property="og:description" content="Browse our collection of premium electronics and appliances" />
+    <meta property="og:url" content="https://rkelectronics.live/pages/products.html" />
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://rkelectronics.live/pages/products.html" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/assets/css/global.css" />
+    <link rel="stylesheet" href="/assets/css/utilities.css" />
+    <link rel="stylesheet" href="/assets/css/components.css" />
+    <link rel="stylesheet" href="/assets/css/animations.css" />
+    <link rel="stylesheet" href="/assets/css/responsive.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <title>Products - R K Electronics</title>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="sticky" style="background-color: var(--bg-primary); border-bottom: 1px solid var(--border);"
+        data-nav-wrapper>
+        <div class="container flex-between py-base">
+            <a href="/" class="flex-center gap-base" style="text-decoration: none;">
+                <img src="/assets/icons/logo.svg" alt="R K Electronics" style="height: 40px; width: auto;" />
+                <span class="font-semibold text-lg">R K Electronics</span>
+            </a>
+
+            <div class="flex-center gap-lg hidden-mobile">
+                <a href="/" class="text-secondary transition-fast hover:text-primary">Home</a>
+                <a href="/pages/products.html" class="text-primary font-medium">Products</a>
+                <a href="/pages/services.html" class="text-secondary transition-fast hover:text-primary">Services</a>
+                <a href="/pages/gallery.html" class="text-secondary transition-fast hover:text-primary">Gallery</a>
+                <a href="/pages/about.html" class="text-secondary transition-fast hover:text-primary">About Us</a>
+                <a href="/pages/faq.html" class="text-secondary transition-fast hover:text-primary">FAQ</a>
+                <a href="/pages/contact.html" class="text-secondary transition-fast hover:text-primary">Contact</a>
+            </div>
+
+            <div class="flex-center gap-md">
+                <select data-language-toggle style="background: none; border: none; cursor: pointer; font-weight: 500;">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                </select>
+
+                <button data-theme-toggle aria-label="Toggle theme"
+                    style="background: none; border: none; cursor: pointer; font-size: 1.5rem;">
+                    🌙
+                </button>
+
+                <button class="show-mobile" data-hamburger
+                    style="background: none; border: none; cursor: pointer; font-size: 1.5rem;">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <div data-nav-menu style="display: none; background-color: var(--bg-secondary);" class="show-mobile">
+            <a href="/" class="block p-md text-secondary" data-nav-link>Home</a>
+            <a href="/pages/products.html" class="block p-md text-primary font-medium" data-nav-link>Products</a>
+            <a href="/pages/services.html" class="block p-md text-secondary" data-nav-link>Services</a>
+            <a href="/pages/gallery.html" class="block p-md text-secondary" data-nav-link>Gallery</a>
+            <a href="/pages/about.html" class="block p-md text-secondary" data-nav-link>About Us</a>
+            <a href="/pages/faq.html" class="block p-md text-secondary" data-nav-link>FAQ</a>
+            <a href="/pages/contact.html" class="block p-md text-secondary" data-nav-link>Contact</a>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="section py-md scroll-reveal">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Home</a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-active">Products</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="section bg-secondary scroll-reveal">
+        <div class="container text-center">
+            <h1 class="text-5xl font-bold mb-md">Our Products</h1>
+            <p class="text-xl text-secondary max-w-2xl mx-auto">
+                Explore our premium collection of authorized Atta Chakki machines, LED TVs, Smart TVs, and professional
+                repair services
+            </p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section scroll-reveal">
+        <div class="container">
+            <!-- Filters -->
+            <div class="mb-xl scroll-reveal">
+                <h3 class="font-semibold text-lg mb-md">Filter By Category</h3>
+                <div class="flex flex-wrap gap-md">
+                    <button class="btn btn-primary active" data-filter="all">All Products</button>
+                    <button class="btn btn-secondary" data-filter="atta-chakki">Atta Chakki Machines</button>
+                    <button class="btn btn-secondary" data-filter="led-tv">LED TVs</button>
+                    <button class="btn btn-secondary" data-filter="smart-tv">Smart TVs</button>
+                    <button class="btn btn-secondary" data-filter="repair-services">Repair Services</button>
+                </div>
+            </div>
+
+            <!-- Sort Options -->
+            <div class="mb-xl flex gap-md scroll-reveal" style="animation-delay: 0.1s;">
+                <label class="text-sm font-medium">Sort By:</label>
+                <select onchange="sortProducts(this.value)"
+                    style="padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                    <option value="price-asc">Price (Low to High)</option>
+                    <option value="price-desc">Price (High to Low)</option>
+                </select>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row-3" data-products-container></div>
+
+            <!-- No Results -->
+            <div style="display: none; text-align: center; padding: 3rem;" data-no-results>
+                <p class="text-lg text-secondary">No products found. Please try a different filter.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-xl">
+        <div class="container">
+            <div class="row-3 mb-xl">
+                <div>
+                    <h4 class="font-semibold mb-md">Company</h4>
+                    <ul style="list-style: none;">
+                        <li class="mb-sm"><a href="/pages/about.html"
+                                class="text-white opacity-75 hover:opacity-100">About Us</a></li>
+                        <li class="mb-sm"><a href="/pages/services.html"
+                                class="text-white opacity-75 hover:opacity-100">Services</a></li>
+                        <li class="mb-sm"><a href="/pages/contact.html"
+                                class="text-white opacity-75 hover:opacity-100">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-md">Support</h4>
+                    <ul style="list-style: none;">
+                        <li class="mb-sm"><a href="/pages/faq.html"
+                                class="text-white opacity-75 hover:opacity-100">FAQ</a></li>
+                        <li class="mb-sm"><a href="/pages/gallery.html"
+                                class="text-white opacity-75 hover:opacity-100">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold mb-md">Follow Us</h4>
+                    <div class="flex gap-lg">
+                        <a href="https://facebook.com/rkelectronics" target="_blank"
+                            class="text-white opacity-75 hover:opacity-100">Facebook</a>
+                        <a href="https://instagram.com/rkelectronics" target="_blank"
+                            class="text-white opacity-75 hover:opacity-100">Instagram</a>
+                        <a href="https://wa.me/918210742587" target="_blank"
+                            class="text-white opacity-75 hover:opacity-100">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-top pt-lg text-center">
+                <p class="text-sm opacity-75">© 2024 R K Electronics. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <button data-floating-whatsapp="918210742587"
+        data-message="Hello! I would like to know more about R K Electronics products." style="
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: #25d366;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: all var(--transition-fast);
+    ">
+        💬
+    </button>
+
+    <!-- Scroll to Top Button -->
+    <button data-scroll-top style="
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-fast);
+    ">
+        ↑
+    </button>
+
+    <!-- Scripts -->
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/translations.js"></script>
+    <script src="/assets/js/darkmode.js"></script>
+    <script src="/assets/js/products.js"></script>
+    <script src="/assets/js/seo.js"></script>
+    <script src="/assets/js/app.js"></script>
+
+    <script>
+        // Load products on page load
+        document.addEventListener('DOMContentLoaded', async function () {
+            const data = await productsManager.loadProducts();
+            if (data) {
+                const container = document.querySelector('[data-products-container]');
+                productsManager.displayProducts(container, data.products);
+            }
+
+            // Setup filter buttons
+            const filterButtons = document.querySelectorAll('[data-filter]');
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', function () {
+                    const category = this.dataset.filter;
+                    const products = productsManager.filterByCategory(category);
+
+                    const container = document.querySelector('[data-products-container]');
+                    const noResults = document.querySelector('[data-no-results]');
+
+                    if (products.length === 0) {
+                        container.style.display = 'none';
+                        noResults.style.display = 'block';
+                    } else {
+                        container.style.display = 'grid';
+                        noResults.style.display = 'none';
+                        productsManager.displayProducts(container, products);
+                    }
+
+                    // Update active state
+                    filterButtons.forEach((b) => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        // Sort products function
+        function sortProducts(sortBy) {
+            const sorted = productsManager.sort(sortBy);
+            const container = document.querySelector('[data-products-container]');
+            productsManager.displayProducts(container, sorted);
+        }
+    </script>
+</body>
+
+</html>
