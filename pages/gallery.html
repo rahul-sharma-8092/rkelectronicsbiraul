@@ -5,18 +5,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gallery | R K Electronics</title>
-  <meta name="description"
-    content="Gallery of shop photos, product displays, repair work and installation service by R K Electronics." />
+  <meta name="description" content="Gallery of shop photos, product displays, repair work and installation service by R K Electronics." />
   <meta name="keywords" content="electronics gallery, TV repair work photos, atta chakki product gallery" />
   <link rel="canonical" href="https://rkelectronics.live/pages/gallery.html" />
 
   <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <link rel="stylesheet" href="../assets/css/global.css" />
   <link rel="stylesheet" href="../assets/css/utilities.css" />
@@ -32,7 +30,7 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumb mb-2"><a href="/">Home</a><span>/</span><span>Gallery</span></div>
+        <div class="breadcrumb mb-2"><a href="../">Home</a><span>/</span><span>Gallery</span></div>
         <h1 data-i18n="gallery_page_title">See Our Products and Service Work</h1>
         <p>Shop photos, product highlights, repair desk work, and installation snapshots.</p>
       </div>
@@ -41,25 +39,17 @@
     <section>
       <div class="container">
         <h2 class="section-title" data-i18n="gallery_title">Work & Product Gallery</h2>
-        <div class="gallery-grid mt-3">
-          <figure class="gallery-item reveal"><img src="../assets/images/gallery-shop.svg" alt="Shop display"
-              loading="lazy" data-lightbox /></figure>
-          <figure class="gallery-item reveal"><img src="../assets/images/orient-atta.svg" alt="Orient atta chakki"
-              loading="lazy" data-lightbox /></figure>
-          <figure class="gallery-item reveal"><img src="../assets/images/saffron-atta.svg" alt="Saffron atta chakki"
-              loading="lazy" data-lightbox /></figure>
-          <figure class="gallery-item reveal"><img src="../assets/images/tv-24.svg" alt="24 inch LED TV" loading="lazy"
-              data-lightbox /></figure>
-          <figure class="gallery-item reveal"><img src="../assets/images/tv-32-smart.svg" alt="32 inch smart LED TV"
-              loading="lazy" data-lightbox /></figure>
-          <figure class="gallery-item reveal"><img src="../assets/images/gallery-repair.svg" alt="Repair work"
-              loading="lazy" data-lightbox /></figure>
-          <figure class="gallery-item reveal"><img src="../assets/images/gallery-installation.svg"
-              alt="Installation work" loading="lazy" data-lightbox /></figure>
-          <figure class="gallery-item reveal"><img src="../assets/images/gallery-before-after.svg"
-              alt="Before and after service" loading="lazy" data-lightbox /></figure>
-          <figure class="gallery-item reveal"><img src="../assets/images/repair-service.svg" alt="TV repair service"
-              loading="lazy" data-lightbox /></figure>
+        <div class="gallery-grid mt-3" data-skeleton-group>
+          <div class="skeleton"></div>
+          <figure class="gallery-item reveal" data-gallery-slot><img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1000&q=80" alt="Electronics showroom display" loading="lazy" width="1000" height="750" data-lightbox /></figure>
+          <figure class="gallery-item reveal" data-gallery-slot><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1000&q=80" alt="Appliance product range" loading="lazy" width="1000" height="750" data-lightbox /></figure>
+          <figure class="gallery-item reveal" data-gallery-slot><img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=1000&q=80" alt="Service counter and products" loading="lazy" width="1000" height="750" data-lightbox /></figure>
+          <figure class="gallery-item reveal" data-gallery-slot><img src="https://images.unsplash.com/photo-1601944179066-29786cb9d32a?auto=format&fit=crop&w=1000&q=80" alt="LED TV display section" loading="lazy" width="1000" height="750" data-lightbox /></figure>
+          <figure class="gallery-item reveal" data-gallery-slot><img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1000&q=80" alt="Smart TV and electronics shelf" loading="lazy" width="1000" height="750" data-lightbox /></figure>
+          <figure class="gallery-item reveal" data-gallery-slot><img src="https://images.unsplash.com/photo-1571415060716-baff5f717c37?auto=format&fit=crop&w=1000&q=80" alt="Technician repair workstation" loading="lazy" width="1000" height="750" data-lightbox /></figure>
+          <figure class="gallery-item reveal" data-gallery-slot><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=80" alt="TV motherboard repair process" loading="lazy" width="1000" height="750" data-lightbox /></figure>
+          <figure class="gallery-item reveal" data-gallery-slot><img src="https://images.unsplash.com/photo-1581091215367-59ab6dcef421?auto=format&fit=crop&w=1000&q=80" alt="Installation service at customer location" loading="lazy" width="1000" height="750" data-lightbox /></figure>
+          <figure class="gallery-item reveal" data-gallery-slot><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80" alt="Before and after electronic repair" loading="lazy" width="1000" height="750" data-lightbox /></figure>
         </div>
       </div>
     </section>
@@ -76,3 +66,4 @@
 </body>
 
 </html>
+

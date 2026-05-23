@@ -15,8 +15,8 @@ function buildLocalBusinessSchema() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: CONFIG.site.name,
-    image: `${CONFIG.site.url}/assets/icons/logo.svg`,
-    url: CONFIG.site.url,
+    image: PATHS.getAbsoluteUrl("assets/icons/logo.svg"),
+    url: window.location.origin,
     telephone: CONFIG.business.phones[0],
     address: {
       "@type": "PostalAddress",
@@ -28,6 +28,7 @@ function buildLocalBusinessSchema() {
     },
     areaServed: "Darbhanga, Bihar",
     sameAs: [CONFIG.social.facebook, CONFIG.social.instagram, CONFIG.social.youtube],
+    keywords: CONFIG.keywords?.join(", "),
     openingHours: "Mo-Sa 09:00-18:00"
   };
 }
@@ -40,7 +41,7 @@ function buildBreadcrumbSchema(crumbs) {
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${CONFIG.site.url}${item.url}`
+      item: PATHS.getAbsoluteUrl(item.url)
     }))
   };
 }
@@ -61,12 +62,15 @@ function buildFAQSchema(items) {
 }
 
 function buildProductSchema(product) {
+  const imageUrl = /^https?:\/\//i.test(product.image)
+    ? product.image
+    : PATHS.getAbsoluteUrl(product.image);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: [`${CONFIG.site.url}${product.image}`],
+    image: [imageUrl],
     brand: {
       "@type": "Brand",
       name: CONFIG.site.name

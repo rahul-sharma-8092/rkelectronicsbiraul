@@ -1,25 +1,9 @@
 {
   "categories": [
-    {
-      "id": "atta-chakki",
-      "name": "Atta Chakki Machines",
-      "nameHi": "आटा चक्की मशीनें"
-    },
-    {
-      "id": "led-tv",
-      "name": "LED TVs",
-      "nameHi": "LED TV"
-    },
-    {
-      "id": "smart-tv",
-      "name": "Smart TVs",
-      "nameHi": "स्मार्ट TV"
-    },
-    {
-      "id": "repair-services",
-      "name": "Repair Services",
-      "nameHi": "रिपेयर सेवाएं"
-    }
+    { "id": "atta-chakki", "name": "Atta Chakki Machines", "nameHi": "आटा चक्की मशीनें" },
+    { "id": "led-tv", "name": "LED TVs", "nameHi": "LED TV" },
+    { "id": "smart-tv", "name": "Smart TVs", "nameHi": "स्मार्ट TV" },
+    { "id": "repair-services", "name": "Repair Services", "nameHi": "रिपेयर सेवाएं" }
   ],
   "products": [
     {
@@ -29,11 +13,11 @@
       "category": "atta-chakki",
       "categoryLabel": "Atta Chakki",
       "price": 12999,
-      "image": "/assets/images/orient-atta.svg",
+      "image": "https://images.unsplash.com/photo-1598514982901-ae1a853c7f8a?auto=format&fit=crop&w=1200&q=80",
       "images": [
-        "/assets/images/orient-atta.svg",
-        "/assets/images/hero-showcase.svg",
-        "/assets/images/shop-front.svg"
+        "https://images.unsplash.com/photo-1598514982901-ae1a853c7f8a?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1601315576600-4f8e0d4ce95d?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1614963326795-69f6b4f44f0a?auto=format&fit=crop&w=1200&q=80"
       ],
       "description": "Authorized Orient fully automatic atta chakki with high grinding efficiency and low noise operation.",
       "shortSpecs": "1.5 kg/min | 1000W | 2 Years Warranty",
@@ -44,13 +28,7 @@
         "warranty": "2 Years",
         "installation": "Local Installation Support"
       },
-      "features": [
-        "Fully automatic operation",
-        "Stable grinding quality",
-        "Low vibration",
-        "Easy maintenance",
-        "Suitable for home families"
-      ],
+      "features": ["Fully automatic operation", "Stable grinding quality", "Low vibration", "Easy maintenance", "Suitable for home families"],
       "badge": "Authorized Dealer"
     },
     {
@@ -60,10 +38,10 @@
       "category": "atta-chakki",
       "categoryLabel": "Atta Chakki",
       "price": 11499,
-      "image": "/assets/images/saffron-atta.svg",
+      "image": "https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=1200&q=80",
       "images": [
-        "/assets/images/saffron-atta.svg",
-        "/assets/images/hero-showcase.svg"
+        "https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1601315576600-4f8e0d4ce95d?auto=format&fit=crop&w=1200&q=80"
       ],
       "description": "Saffron domestic flour mill model with compact body and reliable output for daily household use.",
       "shortSpecs": "1.2 kg/min | 850W | 2 Years Warranty",
@@ -74,13 +52,7 @@
         "warranty": "2 Years",
         "installation": "Demo Included"
       },
-      "features": [
-        "User-friendly operation",
-        "Power efficient",
-        "Compact footprint",
-        "Smooth grinding",
-        "Trusted brand support"
-      ],
+      "features": ["User-friendly operation", "Power efficient", "Compact footprint", "Smooth grinding", "Trusted brand support"],
       "badge": "Popular"
     },
     {
@@ -90,10 +62,10 @@
       "category": "led-tv",
       "categoryLabel": "LED TV",
       "price": 8999,
-      "image": "/assets/images/tv-24.svg",
+      "image": "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1200&q=80",
       "images": [
-        "/assets/images/tv-24.svg",
-        "/assets/images/gallery-shop.svg"
+        "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=1200&q=80"
       ],
       "description": "24 inch LED TV model ideal for bedrooms and shops with clear display and multi-port connectivity.",
       "shortSpecs": "24 inch | HD Ready | HDMI + USB",
@@ -104,13 +76,7 @@
         "audio": "Stereo Speakers",
         "warranty": "1-2 Years (Model Based)"
       },
-      "features": [
-        "Bright panel",
-        "Compact size",
-        "Energy efficient",
-        "Wall mount ready",
-        "Good value"
-      ],
+      "features": ["Bright panel", "Compact size", "Energy efficient", "Wall mount ready", "Good value"],
       "badge": "Best Value"
     },
     {
@@ -120,10 +86,10 @@
       "category": "smart-tv",
       "categoryLabel": "Smart TV",
       "price": 18999,
-      "image": "/assets/images/tv-32-smart.svg",
+      "image": "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&q=80",
       "images": [
-        "/assets/images/tv-32-smart.svg",
-        "/assets/images/gallery-shop.svg"
+        "https://images.unsplash.com/photo-1622445275576-721325763afe?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1616469829472-4f1f3c5dc8d9?auto=format&fit=crop&w=1200&q=80"
       ],
       "description": "32 inch smart LED TV with streaming apps, WiFi connectivity, and full-HD viewing experience.",
       "shortSpecs": "32 inch | Smart Apps | WiFi",
@@ -134,13 +100,7 @@
         "connectivity": "WiFi + HDMI",
         "warranty": "2-3 Years (Model Based)"
       },
-      "features": [
-        "Streaming app support",
-        "Wireless screen options",
-        "Clear audio output",
-        "Slim design",
-        "Family entertainment"
-      ],
+      "features": ["Streaming app support", "Wireless screen options", "Clear audio output", "Slim design", "Family entertainment"],
       "badge": "Best Seller"
     },
     {
@@ -150,10 +110,10 @@
       "category": "repair-services",
       "categoryLabel": "Repair Service",
       "price": 0,
-      "image": "/assets/images/repair-service.svg",
+      "image": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=80",
       "images": [
-        "/assets/images/repair-service.svg",
-        "/assets/images/gallery-repair.svg"
+        "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=1200&q=80"
       ],
       "description": "Repairing for CRT/LED/Smart TVs including power issues, display issues, and board-level troubleshooting.",
       "shortSpecs": "Motherboard | Panel | Smart TV",
@@ -163,13 +123,7 @@
         "diagnosis": "Professional Testing",
         "warranty": "Service Warranty on Work"
       },
-      "features": [
-        "Experienced technician support",
-        "Transparent service guidance",
-        "Affordable local service",
-        "Quick turnaround",
-        "Home pickup options"
-      ],
+      "features": ["Experienced technician support", "Transparent service guidance", "Affordable local service", "Quick turnaround", "Home pickup options"],
       "badge": "Trusted Service"
     },
     {
@@ -179,10 +133,10 @@
       "category": "repair-services",
       "categoryLabel": "Support Service",
       "price": 0,
-      "image": "/assets/images/installation.svg",
+      "image": "https://images.unsplash.com/photo-1581091215367-59ab6dcef421?auto=format&fit=crop&w=1200&q=80",
       "images": [
-        "/assets/images/installation.svg",
-        "/assets/images/gallery-installation.svg"
+        "https://images.unsplash.com/photo-1581091215367-59ab6dcef421?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
       ],
       "description": "Installation and servicing support for TV units and atta chakki machines in local service area.",
       "shortSpecs": "On-site | Demo | Support",
@@ -192,13 +146,7 @@
         "serviceType": "Installation + Checkup",
         "booking": "Call or WhatsApp"
       },
-      "features": [
-        "Clean installation",
-        "Usage demo",
-        "Safety checks",
-        "Customer-friendly support",
-        "Repeat service available"
-      ],
+      "features": ["Clean installation", "Usage demo", "Safety checks", "Customer-friendly support", "Repeat service available"],
       "badge": "Local Support"
     }
   ]

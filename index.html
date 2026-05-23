@@ -16,20 +16,19 @@
   <meta property="og:description"
     content="Authorized Orient & Saffron Atta Chakki Dealer | LED TV Sales & Repairing Experts" />
   <meta property="og:url" content="https://rkelectronics.live/" />
-  <meta property="og:image" content="https://rkelectronics.live/assets/images/hero-showcase.svg" />
+  <meta property="og:image" content="https://rkelectronics.live/assets/images/hero-showcase.webp" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="R K Electronics - Trusted Electronics & Atta Chakki Store" />
   <meta name="twitter:description" content="LED TV sales, smart TV repair, atta chakki dealership in Biraul." />
-  <meta name="twitter:image" content="https://rkelectronics.live/assets/images/hero-showcase.svg" />
+  <meta name="twitter:image" content="https://rkelectronics.live/assets/images/hero-showcase.webp" />
 
   <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <link rel="stylesheet" href="./assets/css/global.css" />
   <link rel="stylesheet" href="./assets/css/utilities.css" />
@@ -61,9 +60,10 @@
             <span class="badge-inline">LED TV Repair Experts</span>
           </div>
         </div>
-        <div class="reveal">
-          <img class="hero-image float-anim" src="./assets/images/hero-showcase.svg"
-            alt="R K Electronics featured products" loading="eager" />
+        <div class="reveal" data-skeleton-group>
+          <div class="skeleton"></div>
+          <img class="hero-image float-anim" data-hero-image src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1400&q=80"
+            alt="Premium electronics display including LED TVs and appliances" loading="eager" width="1400" height="900" />
         </div>
       </div>
     </section>
@@ -81,8 +81,9 @@
             <a class="btn btn-dark" href="./pages/contact.html" data-i18n="nav_contact">Contact</a>
           </div>
         </article>
-        <article class="card reveal">
-          <img src="./assets/images/shop-front.svg" alt="R K Electronics shop" loading="lazy" class="rounded-lg" />
+        <article class="card reveal" data-skeleton-group>
+          <div class="skeleton"></div>
+          <img data-shop-image src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?auto=format&fit=crop&w=1200&q=80" alt="Modern electronics retail showroom interior" loading="lazy" width="1200" height="800" class="rounded-lg" />
         </article>
       </div>
     </section>
@@ -104,7 +105,8 @@
     <section>
       <div class="container">
         <h2 class="section-title text-center" data-i18n="section_categories">Shop by Categories</h2>
-        <div class="grid grid-4 mt-3">
+        <div class="grid grid-4 mt-3" data-skeleton-group>
+          <div class="skeleton"></div>
           <article class="card card-hover reveal">
             <h3>Atta Chakki</h3>
             <p>Orient and Saffron automatic flour mills.</p>
@@ -128,7 +130,8 @@
     <section>
       <div class="container">
         <h2 class="section-title text-center" data-i18n="section_why">Why Customers Choose Us</h2>
-        <div class="grid grid-3 mt-3">
+        <div class="grid grid-4 mt-3" data-trust-stats data-skeleton-group>
+          <div class="skeleton"></div>
           <article class="card stat-card reveal">
             <p class="stat-value" data-counter="20" data-suffix="+">0+</p>
             <p>Years Experience</p>
@@ -168,20 +171,10 @@
     <section>
       <div class="container">
         <h2 class="section-title text-center" data-i18n="section_tech">Technician Experience</h2>
-        <div class="grid grid-2 mt-3">
+        <div class="grid grid-2 mt-3" data-technicians data-skeleton-group>
+          <div class="skeleton"></div>
           <article class="card reveal">
-            <img src="./assets/images/technician-surendra.svg" alt="Surendra Sharma technician" class="rounded-lg"
-              loading="lazy" />
-            <h3 class="mt-2">Surendra Sharma</h3>
-            <p>ITI West Bengal | 20+ years experience</p>
-            <p>Expert in TV repairing and electronics servicing.</p>
-          </article>
-          <article class="card reveal">
-            <img src="./assets/images/technician-rohan.svg" alt="Rohan Sharma technician" class="rounded-lg"
-              loading="lazy" />
-            <h3 class="mt-2">Rohan Sharma</h3>
-            <p>ITI Darbhanga | 4+ years experience</p>
-            <p>Focused on troubleshooting, maintenance, and installation support.</p>
+            <h3 class="mt-2">Technician profile loading...</h3>
           </article>
         </div>
       </div>
@@ -190,7 +183,8 @@
     <section>
       <div class="container">
         <h2 class="section-title text-center" data-i18n="section_testimonials">Customer Testimonials</h2>
-        <div class="testimonial-track mt-3" data-testimonial-track>
+        <div class="testimonial-track mt-3" data-testimonial-track data-skeleton-group>
+          <div class="skeleton"></div>
           <article class="card">
             <p>"Best place in Biraul for atta chakki and TV service."</p><strong>- Rajesh Kumar</strong>
           </article>
@@ -314,3 +308,4 @@
 </body>
 
 </html>
+
