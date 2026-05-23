@@ -1,332 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="description"
-        content="Professional TV repair, installation, and maintenance services at R K Electronics in Darbhanga" />
-    <meta name="keywords" content="TV repair, installation service, maintenance, Darbhanga, Biraul" />
-    <meta property="og:title" content="Services - R K Electronics" />
-    <meta property="og:description" content="Professional repair and installation services for all electronics" />
-    <link rel="canonical" href="https://rkelectronics.live/pages/services.html" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services | R K Electronics</title>
+  <meta name="description" content="TV repairing, smart TV repair, motherboard repair, LED panel repair, installation and home service in Darbhanga region." />
+  <meta name="keywords" content="TV repair in Darbhanga, smart TV repair near me, motherboard repair, LED panel repair" />
+  <link rel="canonical" href="https://rkelectronics.live/pages/services.html" />
+  <meta property="og:title" content="Services - R K Electronics" />
+  <meta property="og:description" content="Trusted TV service and installation support." />
 
-    <link rel="stylesheet" href="/assets/css/global.css" />
-    <link rel="stylesheet" href="/assets/css/utilities.css" />
-    <link rel="stylesheet" href="/assets/css/components.css" />
-    <link rel="stylesheet" href="/assets/css/animations.css" />
-    <link rel="stylesheet" href="/assets/css/responsive.css" />
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet" />
-
-    <title>Services - R K Electronics</title>
+  <link rel="stylesheet" href="/assets/css/global.css" />
+  <link rel="stylesheet" href="/assets/css/utilities.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/animations.css" />
+  <link rel="stylesheet" href="/assets/css/responsive.css" />
 </head>
+<body data-page="services">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div data-site-header></div>
 
-<body>
-    <!-- Navigation (same as products page) -->
-    <nav class="sticky" style="background-color: var(--bg-primary); border-bottom: 1px solid var(--border);"
-        data-nav-wrapper>
-        <div class="container flex-between py-base">
-            <a href="/" class="flex-center gap-base" style="text-decoration: none;">
-                <img src="/assets/icons/logo.svg" alt="R K Electronics" style="height: 40px;" />
-                <span class="font-semibold text-lg">R K Electronics</span>
-            </a>
-            <div class="flex-center gap-lg hidden-mobile">
-                <a href="/" class="text-secondary">Home</a>
-                <a href="/pages/products.html" class="text-secondary">Products</a>
-                <a href="/pages/services.html" class="text-primary font-medium">Services</a>
-                <a href="/pages/gallery.html" class="text-secondary">Gallery</a>
-                <a href="/pages/about.html" class="text-secondary">About Us</a>
-                <a href="/pages/faq.html" class="text-secondary">FAQ</a>
-                <a href="/pages/contact.html" class="text-secondary">Contact</a>
-            </div>
-            <div class="flex-center gap-md">
-                <select data-language-toggle style="background: none; border: none; cursor: pointer; font-weight: 500;">
-                    <option value="en">English</option>
-                    <option value="hi">हिंदी</option>
-                </select>
-                <button data-theme-toggle style="background: none; border: none; cursor: pointer;">🌙</button>
-                <button class="show-mobile" data-hamburger
-                    style="background: none; border: none; cursor: pointer;">☰</button>
-            </div>
-        </div>
-        <div data-nav-menu style="display: none; background-color: var(--bg-secondary);" class="show-mobile">
-            <a href="/" class="block p-md text-secondary" data-nav-link>Home</a>
-            <a href="/pages/products.html" class="block p-md text-secondary" data-nav-link>Products</a>
-            <a href="/pages/services.html" class="block p-md text-primary font-medium" data-nav-link>Services</a>
-            <a href="/pages/gallery.html" class="block p-md text-secondary" data-nav-link>Gallery</a>
-            <a href="/pages/about.html" class="block p-md text-secondary" data-nav-link>About Us</a>
-            <a href="/pages/faq.html" class="block p-md text-secondary" data-nav-link>FAQ</a>
-            <a href="/pages/contact.html" class="block p-md text-secondary" data-nav-link>Contact</a>
-        </div>
-    </nav>
-
-    <!-- Page Header -->
-    <section class="section bg-secondary">
-        <div class="container text-center">
-            <h1 class="text-5xl font-bold mb-md">Our Services</h1>
-            <p class="text-xl text-secondary">Professional repair, installation, and maintenance services</p>
-        </div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb mb-2"><a href="/">Home</a><span>/</span><span>Services</span></div>
+        <h1 data-i18n="services_page_title">TV Repair & Service Expertise</h1>
+        <p>Professional electronic repair and installation support with local home service.</p>
+      </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="section">
-        <div class="container">
-            <div class="row-2 gap-xl">
-                <!-- TV Repair Service -->
-                <div class="card scroll-reveal">
-                    <div class="text-5xl mb-md">📺</div>
-                    <h3 class="font-bold text-2xl mb-md">TV Repairing</h3>
-                    <p class="mb-md text-secondary">Professional repair services for all types of LED televisions</p>
-                    <ul class="mb-lg" style="list-style: none;">
-                        <li class="mb-sm flex gap-md">✓ <span>Hardware troubleshooting</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Screen replacement</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Power supply repair</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Quick service</span></li>
-                    </ul>
-                    <a href="/pages/contact.html" class="btn btn-primary">Get Service</a>
-                </div>
-
-                <!-- Smart TV Repair -->
-                <div class="card scroll-reveal" style="animation-delay: 0.1s;">
-                    <div class="text-5xl mb-md">📱</div>
-                    <h3 class="font-bold text-2xl mb-md">Smart TV Repair</h3>
-                    <p class="mb-md text-secondary">Specialized repair for Android and WebOS Smart TVs</p>
-                    <ul class="mb-lg" style="list-style: none;">
-                        <li class="mb-sm flex gap-md">✓ <span>Software updates</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>WiFi connectivity issues</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Remote problems</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>App installation</span></li>
-                    </ul>
-                    <a href="/pages/contact.html" class="btn btn-primary">Get Service</a>
-                </div>
-
-                <!-- Motherboard Repair -->
-                <div class="card scroll-reveal" style="animation-delay: 0.2s;">
-                    <div class="text-5xl mb-md">🔧</div>
-                    <h3 class="font-bold text-2xl mb-md">Motherboard Repair</h3>
-                    <p class="mb-md text-secondary">Advanced PCB and motherboard repair services</p>
-                    <ul class="mb-lg" style="list-style: none;">
-                        <li class="mb-sm flex gap-md">✓ <span>Soldering and repair</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Chip replacement</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Power board repair</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Warranty on repairs</span></li>
-                    </ul>
-                    <a href="/pages/contact.html" class="btn btn-primary">Get Service</a>
-                </div>
-
-                <!-- Installation Service -->
-                <div class="card scroll-reveal" style="animation-delay: 0.3s;">
-                    <div class="text-5xl mb-md">🏠</div>
-                    <h3 class="font-bold text-2xl mb-md">Installation & Setup</h3>
-                    <p class="mb-md text-secondary">Professional installation for all products</p>
-                    <ul class="mb-lg" style="list-style: none;">
-                        <li class="mb-sm flex gap-md">✓ <span>Free installation</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Setup and testing</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Training on usage</span></li>
-                        <li class="mb-sm flex gap-md">✓ <span>Quick response time</span></li>
-                    </ul>
-                    <a href="/pages/contact.html" class="btn btn-primary">Get Service</a>
-                </div>
-            </div>
+    <section>
+      <div class="container">
+        <div class="grid grid-3">
+          <article class="card card-hover reveal"><h3>TV Repairing</h3><p>All TV types including LED and Smart TVs.</p></article>
+          <article class="card card-hover reveal"><h3>Smart TV Repair</h3><p>Software, board, power and display issue handling.</p></article>
+          <article class="card card-hover reveal"><h3>Motherboard Repair</h3><p>Chip-level diagnostics and board replacement support.</p></article>
+          <article class="card card-hover reveal"><h3>LED Panel Repair</h3><p>Panel checks, display lines, backlight issue resolution.</p></article>
+          <article class="card card-hover reveal"><h3>Home Service</h3><p>Local doorstep support for repair and installation.</p></article>
+          <article class="card card-hover reveal"><h3>Installation Support</h3><p>TV mounting and atta chakki setup with usage guidance.</p></article>
         </div>
+      </div>
     </section>
 
-    <!-- Service Process -->
-    <section class="section bg-secondary">
-        <div class="container">
-            <h2 class="text-4xl font-bold text-center mb-xl">How Our Service Works</h2>
-            <div class="row-4">
-                <div class="text-center scroll-reveal">
-                    <div style="
-              width: 80px;
-              height: 80px;
-              background: var(--primary);
-              border-radius: 50%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              color: white;
-              font-size: 2rem;
-              margin: 0 auto 1rem;
-            ">1</div>
-                    <h4 class="font-semibold mb-md">Contact Us</h4>
-                    <p class="text-sm">Call or WhatsApp us to describe your issue</p>
-                </div>
-                <div class="text-center scroll-reveal" style="animation-delay: 0.1s;">
-                    <div style="
-              width: 80px;
-              height: 80px;
-              background: var(--primary);
-              border-radius: 50%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              color: white;
-              font-size: 2rem;
-              margin: 0 auto 1rem;
-            ">2</div>
-                    <h4 class="font-semibold mb-md">Diagnosis</h4>
-                    <p class="text-sm">We diagnose and provide you with a quotation</p>
-                </div>
-                <div class="text-center scroll-reveal" style="animation-delay: 0.2s;">
-                    <div style="
-              width: 80px;
-              height: 80px;
-              background: var(--primary);
-              border-radius: 50%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              color: white;
-              font-size: 2rem;
-              margin: 0 auto 1rem;
-            ">3</div>
-                    <h4 class="font-semibold mb-md">Repair</h4>
-                    <p class="text-sm">We perform the repair with quality parts</p>
-                </div>
-                <div class="text-center scroll-reveal" style="animation-delay: 0.3s;">
-                    <div style="
-              width: 80px;
-              height: 80px;
-              background: var(--primary);
-              border-radius: 50%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              color: white;
-              font-size: 2rem;
-              margin: 0 auto 1rem;
-            ">4</div>
-                    <h4 class="font-semibold mb-md">Testing</h4>
-                    <p class="text-sm">Thorough testing and warranty on repair</p>
-                </div>
-            </div>
+    <section class="page-hero">
+      <div class="container">
+        <h2 class="section-title" data-i18n="services_process">How Our Service Works</h2>
+        <div class="grid grid-3">
+          <article class="card reveal"><h3>1. Call / WhatsApp</h3><p>Share product model and problem details.</p></article>
+          <article class="card reveal"><h3>2. Diagnosis</h3><p>Technician checks and explains fix options.</p></article>
+          <article class="card reveal"><h3>3. Service Delivery</h3><p>Repair, testing, and handover with warranty guidance.</p></article>
         </div>
+      </div>
     </section>
 
-    <!-- Why Choose Us for Service -->
-    <section class="section">
-        <div class="container">
-            <h2 class="text-4xl font-bold text-center mb-xl">Why Choose Our Service</h2>
-            <div class="row-3">
-                <div class="flex gap-md scroll-reveal">
-                    <span class="text-3xl text-accent">⭐</span>
-                    <div>
-                        <h4 class="font-semibold mb-sm">Expert Technicians</h4>
-                        <p class="text-sm">20+ years of professional experience</p>
-                    </div>
-                </div>
-                <div class="flex gap-md scroll-reveal" style="animation-delay: 0.1s;">
-                    <span class="text-3xl text-accent">⭐</span>
-                    <div>
-                        <h4 class="font-semibold mb-sm">Quick Service</h4>
-                        <p class="text-sm">Fast turnaround on repairs</p>
-                    </div>
-                </div>
-                <div class="flex gap-md scroll-reveal" style="animation-delay: 0.2s;">
-                    <span class="text-3xl text-accent">⭐</span>
-                    <div>
-                        <h4 class="font-semibold mb-sm">Affordable Pricing</h4>
-                        <p class="text-sm">Transparent and competitive rates</p>
-                    </div>
-                </div>
-                <div class="flex gap-md scroll-reveal" style="animation-delay: 0.3s;">
-                    <span class="text-3xl text-accent">⭐</span>
-                    <div>
-                        <h4 class="font-semibold mb-sm">Warranty</h4>
-                        <p class="text-sm">Service warranty on all repairs</p>
-                    </div>
-                </div>
-                <div class="flex gap-md scroll-reveal" style="animation-delay: 0.4s;">
-                    <span class="text-3xl text-accent">⭐</span>
-                    <div>
-                        <h4 class="font-semibold mb-sm">Home Service</h4>
-                        <p class="text-sm">Convenient on-site service</p>
-                    </div>
-                </div>
-                <div class="flex gap-md scroll-reveal" style="animation-delay: 0.5s;">
-                    <span class="text-3xl text-accent">⭐</span>
-                    <div>
-                        <h4 class="font-semibold mb-sm">24/7 Support</h4>
-                        <p class="text-sm">Always available for your queries</p>
-                    </div>
-                </div>
-            </div>
+    <section>
+      <div class="container">
+        <h2 class="section-title" data-i18n="services_trust">Why Our Repairs Are Trusted</h2>
+        <div class="grid grid-2">
+          <article class="card reveal"><p>20+ years of practical electronics servicing experience.</p></article>
+          <article class="card reveal"><p>Clear estimates and honest recommendations for replacement vs repair.</p></article>
+          <article class="card reveal"><p>Local reach near Biraul bus stand with quick support.</p></article>
+          <article class="card reveal"><p>Friendly customer support on phone and WhatsApp.</p></article>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- CTA Section -->
-    <section class="section bg-primary text-white">
-        <div class="container text-center">
-            <h2 class="text-4xl font-bold mb-md">Need Professional Service?</h2>
-            <p class="text-xl mb-lg opacity-90">Contact us today for quick and reliable service</p>
-            <a href="/pages/contact.html" class="btn btn-secondary">Get In Touch</a>
-        </div>
-    </section>
+  <div data-site-footer></div>
 
-    <!-- Footer -->
-    <footer class="bg-primary text-white py-xl">
-        <div class="container">
-            <div class="row-3 mb-xl">
-                <div>
-                    <h4 class="font-semibold mb-md">Company</h4>
-                    <ul style="list-style: none;">
-                        <li class="mb-sm"><a href="/pages/about.html" class="text-white opacity-75">About Us</a></li>
-                        <li class="mb-sm"><a href="/pages/services.html" class="text-white opacity-75">Services</a></li>
-                        <li class="mb-sm"><a href="/pages/contact.html" class="text-white opacity-75">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-md">Support</h4>
-                    <ul style="list-style: none;">
-                        <li class="mb-sm"><a href="/pages/faq.html" class="text-white opacity-75">FAQ</a></li>
-                        <li class="mb-sm"><a href="/pages/gallery.html" class="text-white opacity-75">Gallery</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-semibold mb-md">Follow Us</h4>
-                    <div class="flex gap-lg">
-                        <a href="https://facebook.com/rkelectronics" target="_blank"
-                            class="text-white opacity-75">Facebook</a>
-                        <a href="https://instagram.com/rkelectronics" target="_blank"
-                            class="text-white opacity-75">Instagram</a>
-                        <a href="https://wa.me/918210742587" target="_blank" class="text-white opacity-75">WhatsApp</a>
-                    </div>
-                </div>
-            </div>
-            <div class="border-top pt-lg text-center">
-                <p class="text-sm opacity-75">© 2024 R K Electronics. All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Floating Buttons -->
-    <button data-floating-whatsapp="918210742587" style="
-      position: fixed; bottom: 20px; right: 20px;
-      width: 56px; height: 56px; border-radius: 50%;
-      background-color: #25d366; color: white; border: none;
-      cursor: pointer; font-size: 28px; z-index: 999;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    ">💬</button>
-
-    <button data-scroll-top style="
-      position: fixed; bottom: 90px; right: 20px;
-      width: 56px; height: 56px; border-radius: 50%;
-      background-color: var(--primary); color: white;
-      border: none; cursor: pointer; z-index: 999;
-      opacity: 0; visibility: hidden;
-    ">↑</button>
-
-    <!-- Scripts -->
-    <script src="/assets/js/config.js"></script>
-    <script src="/assets/js/translations.js"></script>
-    <script src="/assets/js/darkmode.js"></script>
-    <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/translations.js"></script>
+  <script src="/assets/js/darkmode.js"></script>
+  <script src="/assets/js/products.js"></script>
+  <script src="/assets/js/seo.js"></script>
+  <script src="/assets/js/app.js"></script>
 </body>
-
 </html>

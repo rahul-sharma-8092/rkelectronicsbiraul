@@ -1,267 +1,167 @@
-/**
- * Bilingual Translation System
- * English and Hindi translations for the website
- */
-
+/* translations.js - bilingual text dictionary and helpers */
 const TRANSLATIONS = {
-    en: {
-        // Navigation
-        home: "Home",
-        products: "Products",
-        services: "Services",
-        about: "About Us",
-        gallery: "Gallery",
-        contact: "Contact",
-        faq: "FAQ",
-
-        // Hero Section
-        heroHeadline: "Trusted Electronics & Atta Chakki Store in Biraul",
-        heroSubheading:
-            "Authorized Orient & Saffron Atta Chakki Dealer | LED TV Sales & Repairing Experts",
-        exploreProducts: "Explore Products",
-        whatsappEnquiry: "WhatsApp Enquiry",
-
-        // Common CTAs
-        enquireNow: "Enquire Now",
-        learnMore: "Learn More",
-        viewDetails: "View Details",
-        callNow: "Call Now",
-        sendMessage: "Send Message",
-        backToTop: "Back to Top",
-
-        // About Section
-        aboutTitle: "About R K Electronics",
-        aboutDescription:
-            "With over 20 years of experience in the electronics industry, R K Electronics has established itself as the trusted local dealer for premium Atta Chakki machines and LED TVs.",
-        experience: "Years of Experience",
-        yearsOfExperience: "20+",
-
-        // Products
-        products: "Products",
-        attaChakki: "Atta Chakki Machines",
-        ledTvs: "LED TVs",
-        smartTvs: "Smart TVs",
-        services: "Repair Services",
-        viewAllProducts: "View All Products",
-        price: "Price",
-        specifications: "Specifications",
-        features: "Features",
-        addToCart: "Add to Cart",
-        enquireOnWhatsapp: "Enquire on WhatsApp",
-        inStock: "In Stock",
-        outOfStock: "Out of Stock",
-
-        // Services
-        tvRepair: "TV Repairing",
-        smartTvRepair: "Smart TV Repair",
-        motherboardRepair: "Motherboard Repair",
-        ledPanelRepair: "LED Panel Repair",
-        homeService: "Home Service",
-        installationSupport: "Installation Support",
-        servicesDescription:
-            "Professional repair and installation services for all types of electronics",
-
-        // Contact
-        contactUs: "Contact Us",
-        contactForm: "Contact Form",
-        name: "Name",
-        email: "Email",
-        phone: "Phone",
-        message: "Message",
-        productInterest: "Product Interest",
-        submit: "Submit",
-        address: "Address",
-        businessHours: "Business Hours",
-        followUs: "Follow Us",
-
-        // Footer
-        quickLinks: "Quick Links",
-        company: "Company",
-        support: "Support",
-        allRightsReserved: "All Rights Reserved",
-        privacyPolicy: "Privacy Policy",
-        termsOfService: "Terms of Service",
-        sitemap: "Sitemap",
-
-        // Testimonials
-        testimonials: "Customer Testimonials",
-        customerReview: "Customer Review",
-
-        // FAQ
-        faqSection: "Frequently Asked Questions",
-        question: "Question",
-        answer: "Answer",
-
-        // Common Messages
-        loading: "Loading...",
-        error: "Error",
-        success: "Success",
-        warning: "Warning",
-        noResults: "No results found",
-        seeMore: "See More",
-        seeLess: "See Less",
-
-        // Warranty & Trust
-        warranty: "Warranty",
-        trusted: "Trusted Dealer",
-        authorizedDealer: "Authorized Dealer",
-        customerSupport: "Customer Support",
-    },
-
-    hi: {
-        // Navigation
-        home: "होम",
-        products: "उत्पाद",
-        services: "सेवाएं",
-        about: "हमारे बारे में",
-        gallery: "गैलरी",
-        contact: "संपर्क",
-        faq: "FAQ",
-
-        // Hero Section
-        heroHeadline: "बिरौल में विश्वसनीय इलेक्ट्रॉनिक्स और अट्टा चक्की दुकान",
-        heroSubheading:
-            "अधिकृत ओरिएंट और सफ्रान अट्टा चक्की डीलर | LED TV बिक्री और मरम्मत विशेषज्ञ",
-        exploreProducts: "उत्पादों की खोज करें",
-        whatsappEnquiry: "व्हाट्सएप पूछताछ",
-
-        // Common CTAs
-        enquireNow: "अभी पूछताछ करें",
-        learnMore: "और जानें",
-        viewDetails: "विवरण देखें",
-        callNow: "अभी कॉल करें",
-        sendMessage: "संदेश भेजें",
-        backToTop: "शीर्ष पर वापस जाएं",
-
-        // About Section
-        aboutTitle: "आरके इलेक्ट्रॉनिक्स के बारे में",
-        aboutDescription:
-            "इलेक्ट्रॉनिक्स उद्योग में 20 साल के अनुभव के साथ, आरके इलेक्ट्रॉनिक्स प्रीमियम अट्टा चक्की मशीनों और LED TV के लिए एक विश्वसनीय स्थानीय डीलर के रूप में स्थापित हुआ है।",
-        experience: "वर्षों का अनुभव",
-        yearsOfExperience: "20+",
-
-        // Products
-        products: "उत्पाद",
-        attaChakki: "अट्टा चक्की मशीनें",
-        ledTvs: "LED TV",
-        smartTvs: "स्मार्ट TV",
-        services: "मरम्मत सेवाएं",
-        viewAllProducts: "सभी उत्पाद देखें",
-        price: "कीमत",
-        specifications: "विशेषताएं",
-        features: "सुविधाएं",
-        addToCart: "कार्ट में जोड़ें",
-        enquireOnWhatsapp: "व्हाट्सएप पर पूछताछ करें",
-        inStock: "स्टॉक में",
-        outOfStock: "स्टॉक से बाहर",
-
-        // Services
-        tvRepair: "TV मरम्मत",
-        smartTvRepair: "स्मार्ट TV मरम्मत",
-        motherboardRepair: "मदरबोर्ड मरम्मत",
-        ledPanelRepair: "LED पैनल मरम्मत",
-        homeService: "होम सर्विस",
-        installationSupport: "इंस्टॉलेशन सहायता",
-        servicesDescription:
-            "सभी प्रकार की इलेक्ट्रॉनिक्स के लिए पेशेवर मरम्मत और स्थापना सेवाएं",
-
-        // Contact
-        contactUs: "हमसे संपर्क करें",
-        contactForm: "संपर्क फॉर्म",
-        name: "नाम",
-        email: "ईमेल",
-        phone: "फोन",
-        message: "संदेश",
-        productInterest: "उत्पाद की रुचि",
-        submit: "जमा करें",
-        address: "पता",
-        businessHours: "कार्य समय",
-        followUs: "हमें फॉलो करें",
-
-        // Footer
-        quickLinks: "त्वरित लिंक",
-        company: "कंपनी",
-        support: "समर्थन",
-        allRightsReserved: "सर्वाधिकार सुरक्षित",
-        privacyPolicy: "गोपनीयता नीति",
-        termsOfService: "सेवा की शर्तें",
-        sitemap: "साइटमैप",
-
-        // Testimonials
-        testimonials: "ग्राहक प्रशंसापत्र",
-        customerReview: "ग्राहक समीक्षा",
-
-        // FAQ
-        faqSection: "अक्सर पूछे जाने वाले प्रश्न",
-        question: "सवाल",
-        answer: "उत्तर",
-
-        // Common Messages
-        loading: "लोड हो रहा है...",
-        error: "त्रुटि",
-        success: "सफल",
-        warning: "चेतावनी",
-        noResults: "कोई परिणाम नहीं मिला",
-        seeMore: "और देखें",
-        seeLess: "कम देखें",
-
-        // Warranty & Trust
-        warranty: "वारंटी",
-        trusted: "विश्वसनीय डीलर",
-        authorizedDealer: "अधिकृत डीलर",
-        customerSupport: "ग्राहक समर्थन",
-    },
+  en: {
+    nav_home: "Home",
+    nav_products: "Products",
+    nav_services: "Services",
+    nav_gallery: "Gallery",
+    nav_about: "About",
+    nav_faq: "FAQ",
+    nav_contact: "Contact",
+    cta_explore: "Explore Products",
+    cta_whatsapp: "WhatsApp Enquiry",
+    cta_call: "Call Now",
+    cta_view_details: "View Details",
+    cta_quick_view: "Quick View",
+    cta_enquire_whatsapp: "Enquire on WhatsApp",
+    cta_submit: "Submit Enquiry",
+    hero_title: "Trusted Electronics & Atta Chakki Store in Biraul",
+    hero_subtitle: "Authorized Orient & Saffron Atta Chakki Dealer | LED TV Sales & Repairing Experts",
+    hero_badge_1: "20+ Years Experience",
+    hero_badge_2: "Authorized Dealer",
+    section_intro_title: "Your Local Electronics Partner",
+    section_intro_text: "R K Electronics serves Biraul and Darbhanga with premium atta chakki machines, LED TVs, smart TV sales, and dependable repairs.",
+    section_featured: "Featured Products",
+    section_categories: "Shop by Categories",
+    section_why: "Why Customers Choose Us",
+    section_services: "Services We Offer",
+    section_tech: "Technician Experience",
+    section_testimonials: "Customer Testimonials",
+    section_faq: "Frequently Asked Questions",
+    section_contact: "Contact R K Electronics",
+    section_map: "Visit Our Shop",
+    warranty_title: "Warranty & Trust",
+    warranty_1: "Authorized Orient & Saffron Dealer",
+    warranty_2: "Genuine Parts & Transparent Service",
+    warranty_3: "Local Home Support Available",
+    footer_text: "Trusted electronics showroom and service center in Biraul, Darbhanga.",
+    footer_company: "Company",
+    footer_support: "Support",
+    footer_follow: "Follow Us",
+    faq_q1: "What is the warranty on atta chakki machines?",
+    faq_a1: "Most models come with manufacturer warranty. We explain exact warranty at billing time.",
+    faq_q2: "Do you provide installation support?",
+    faq_a2: "Yes, we provide installation and demo support locally.",
+    faq_q3: "Do you repair Smart TVs?",
+    faq_a3: "Yes, we repair Smart TVs, LED TVs, motherboard, panel, and common power issues.",
+    faq_q4: "Is home service available near Biraul?",
+    faq_a4: "Yes, home visit service is available in nearby areas based on schedule.",
+    form_name: "Name",
+    form_mobile: "Mobile",
+    form_interest: "Product Interest",
+    form_message: "Message",
+    product_all: "All",
+    product_atta: "Atta Chakki",
+    product_led: "LED TV",
+    product_smart: "Smart TV",
+    product_repair: "Repair Services",
+    about_story_title: "Our Story",
+    about_story_text: "Started with a simple mission: provide honest electronics sales and trusted repair service to local families.",
+    about_mission: "Mission",
+    about_mission_text: "Deliver reliable products, transparent guidance, and after-sales support.",
+    about_vision: "Vision",
+    about_vision_text: "Become the most trusted electronics service and appliance partner in North Bihar.",
+    contact_hours: "Business Hours",
+    contact_quick: "Quick WhatsApp Connect",
+    services_process: "How Our Service Works",
+    services_trust: "Why Our Repairs Are Trusted",
+    gallery_title: "Work & Product Gallery",
+    products_title: "Products & Services",
+    product_detail_title: "Product Details",
+    faq_page_title: "Answers Before You Buy",
+    contact_page_title: "Talk to Our Team",
+    about_page_title: "About R K Electronics",
+    services_page_title: "TV Repair & Service Expertise",
+    gallery_page_title: "See Our Products and Service Work",
+    copyright: "All Rights Reserved"
+  },
+  hi: {
+    nav_home: "होम",
+    nav_products: "उत्पाद",
+    nav_services: "सेवाएं",
+    nav_gallery: "गैलरी",
+    nav_about: "हमारे बारे में",
+    nav_faq: "FAQ",
+    nav_contact: "संपर्क",
+    cta_explore: "उत्पाद देखें",
+    cta_whatsapp: "व्हाट्सएप पूछताछ",
+    cta_call: "अभी कॉल करें",
+    cta_view_details: "विवरण देखें",
+    cta_quick_view: "क्विक व्यू",
+    cta_enquire_whatsapp: "व्हाट्सएप पर पूछताछ",
+    cta_submit: "पूछताछ भेजें",
+    hero_title: "बिरौल में विश्वसनीय इलेक्ट्रॉनिक्स और आटा चक्की स्टोर",
+    hero_subtitle: "अधिकृत ओरिएंट और सफ्रान आटा चक्की डीलर | LED TV बिक्री और मरम्मत विशेषज्ञ",
+    hero_badge_1: "20+ वर्षों का अनुभव",
+    hero_badge_2: "अधिकृत डीलर",
+    section_intro_title: "आपका स्थानीय इलेक्ट्रॉनिक्स पार्टनर",
+    section_intro_text: "R K Electronics बिरौल और दरभंगा में प्रीमियम आटा चक्की, LED TV, Smart TV बिक्री और भरोसेमंद रिपेयर सेवाएं देता है।",
+    section_featured: "लोकप्रिय उत्पाद",
+    section_categories: "श्रेणी के अनुसार खरीदें",
+    section_why: "ग्राहक हमें क्यों चुनते हैं",
+    section_services: "हमारी सेवाएं",
+    section_tech: "तकनीशियन अनुभव",
+    section_testimonials: "ग्राहक प्रशंसापत्र",
+    section_faq: "अक्सर पूछे जाने वाले प्रश्न",
+    section_contact: "R K Electronics से संपर्क करें",
+    section_map: "हमारी दुकान पर आएं",
+    warranty_title: "वारंटी और भरोसा",
+    warranty_1: "अधिकृत ओरिएंट और सफ्रान डीलर",
+    warranty_2: "जेन्युइन पार्ट्स और पारदर्शी सेवा",
+    warranty_3: "स्थानीय होम सर्विस उपलब्ध",
+    footer_text: "बिरौल, दरभंगा का भरोसेमंद इलेक्ट्रॉनिक्स शोरूम और सर्विस सेंटर।",
+    footer_company: "कंपनी",
+    footer_support: "सहायता",
+    footer_follow: "हमें फॉलो करें",
+    faq_q1: "आटा चक्की मशीन की वारंटी क्या है?",
+    faq_a1: "अधिकांश मॉडल पर कंपनी वारंटी रहती है। खरीदते समय पूरी जानकारी दी जाती है।",
+    faq_q2: "क्या इंस्टॉलेशन सपोर्ट मिलता है?",
+    faq_a2: "हाँ, स्थानीय क्षेत्र में इंस्टॉलेशन और डेमो सपोर्ट दिया जाता है।",
+    faq_q3: "क्या Smart TV की मरम्मत होती है?",
+    faq_a3: "हाँ, Smart TV, LED TV, मदरबोर्ड और पैनल रिपेयर किया जाता है।",
+    faq_q4: "क्या बिरौल के आसपास होम सर्विस मिलती है?",
+    faq_a4: "हाँ, समय और दूरी के अनुसार होम विजिट उपलब्ध है।",
+    form_name: "नाम",
+    form_mobile: "मोबाइल",
+    form_interest: "उत्पाद रुचि",
+    form_message: "संदेश",
+    product_all: "सभी",
+    product_atta: "आटा चक्की",
+    product_led: "LED TV",
+    product_smart: "Smart TV",
+    product_repair: "रिपेयर सेवाएं",
+    about_story_title: "हमारी कहानी",
+    about_story_text: "ईमानदार बिक्री और भरोसेमंद रिपेयर सेवा देने के उद्देश्य से हमारी शुरुआत हुई।",
+    about_mission: "मिशन",
+    about_mission_text: "विश्वसनीय उत्पाद, सही सलाह और बिक्री के बाद सहायता देना।",
+    about_vision: "विजन",
+    about_vision_text: "उत्तर बिहार का सबसे भरोसेमंद इलेक्ट्रॉनिक्स पार्टनर बनना।",
+    contact_hours: "कार्य समय",
+    contact_quick: "क्विक व्हाट्सएप कनेक्ट",
+    services_process: "हमारी सर्विस प्रक्रिया",
+    services_trust: "हमारी रिपेयर सेवा भरोसेमंद क्यों है",
+    gallery_title: "उत्पाद और काम की गैलरी",
+    products_title: "उत्पाद और सेवाएं",
+    product_detail_title: "उत्पाद विवरण",
+    faq_page_title: "खरीदने से पहले जवाब",
+    contact_page_title: "हमारी टीम से बात करें",
+    about_page_title: "R K Electronics के बारे में",
+    services_page_title: "TV रिपेयर और सर्विस विशेषज्ञता",
+    gallery_page_title: "उत्पाद और सर्विस कार्य देखें",
+    copyright: "सर्वाधिकार सुरक्षित"
+  }
 };
 
-/**
- * Get translation by key and language
- * @param {string} key - Translation key
- * @param {string} lang - Language code (en/hi)
- * @returns {string} - Translated text
- */
-function getTranslation(key, lang = "en") {
-    return TRANSLATIONS[lang]?.[key] || TRANSLATIONS["en"]?.[key] || key;
+function t(key, lang) {
+  const selected = lang || localStorage.getItem("language") || CONFIG.site.defaultLanguage;
+  return TRANSLATIONS[selected]?.[key] || TRANSLATIONS.en[key] || key;
 }
 
-/**
- * Get current language from localStorage or default to English
- */
-function getCurrentLanguage() {
-    return localStorage.getItem("language") || "en";
-}
-
-/**
- * Set language and trigger update
- */
-function setLanguage(lang) {
-    localStorage.setItem("language", lang);
-    updatePageTranslations(lang);
-    document.documentElement.lang = lang;
-}
-
-/**
- * Update all translations on the page
- */
-function updatePageTranslations(lang) {
-    const elements = document.querySelectorAll("[data-translate]");
-    elements.forEach((el) => {
-        const key = el.getAttribute("data-translate");
-        el.textContent = getTranslation(key, lang);
-    });
-
-    // Trigger custom event for complex translations
-    window.dispatchEvent(
-        new CustomEvent("languageChanged", { detail: { language: lang } }),
-    );
-}
-
-// Export for module use
-if (typeof module !== "undefined" && module.exports) {
-    module.exports = {
-        TRANSLATIONS,
-        getTranslation,
-        getCurrentLanguage,
-        setLanguage,
-        updatePageTranslations,
-    };
+function applyTranslations(lang) {
+  const selected = lang || localStorage.getItem("language") || CONFIG.site.defaultLanguage;
+  document.documentElement.lang = selected;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    el.textContent = t(key, selected);
+  });
 }

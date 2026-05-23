@@ -1,221 +1,205 @@
 {
-    "categories": [
-        {
-            "id": "atta-chakki",
-            "name": "Atta Chakki Machines",
-            "nameHi": "अट्टा चक्की मशीनें",
-            "description": "Automatic flour milling machines",
-            "icon": "mills"
-        },
-        {
-            "id": "led-tv",
-            "name": "LED TVs",
-            "nameHi": "LED TV",
-            "description": "Quality LED televisions",
-            "icon": "tv"
-        },
-        {
-            "id": "smart-tv",
-            "name": "Smart TVs",
-            "nameHi": "स्मार्ट TV",
-            "description": "Smart televisions with latest features",
-            "icon": "smart-tv"
-        },
-        {
-            "id": "repair-services",
-            "name": "Repair Services",
-            "nameHi": "मरम्मत सेवाएं",
-            "description": "Professional repair services",
-            "icon": "tools"
-        }
-    ],
-    "products": [
-        {
-            "id": 1,
-            "name": "Orient Automatic Atta Chakki",
-            "nameHi": "ओरिएंट स्वचालित अट्टा चक्की",
-            "category": "atta-chakki",
-            "price": 12999,
-            "image": "/assets/images/orient-atta-chakki.jpg",
-            "images": [
-                "/assets/images/orient-atta-chakki-1.jpg",
-                "/assets/images/orient-atta-chakki-2.jpg",
-                "/assets/images/orient-atta-chakki-3.jpg"
-            ],
-            "description": "High-quality automatic flour mill machine by Orient",
-            "descriptionHi": "ओरिएंट द्वारा उच्च गुणवत्ता वाली स्वचालित पिसाई मशीन",
-            "specifications": {
-                "capacity": "Up to 1.5 kg per minute",
-                "power": "1000W",
-                "voltage": "220V AC",
-                "warranty": "2 Years",
-                "weight": "15 kg"
-            },
-            "features": [
-                "Fully automatic operation",
-                "Durable stainless steel body",
-                "Energy efficient",
-                "Noise-free operation",
-                "Easy to clean"
-            ],
-            "featureHi": [
-                "पूरी तरह से स्वचालित संचालन",
-                "टिकाऊ स्टेनलेस स्टील बॉडी",
-                "ऊर्जा कुशल",
-                "शांत संचालन",
-                "साफ करने में आसान"
-            ],
-            "inStock": true,
-            "badge": "Authorized Dealer"
-        },
-        {
-            "id": 2,
-            "name": "Saffron Automatic Atta Chakki",
-            "nameHi": "सफ्रान स्वचालित अट्टा चक्की",
-            "category": "atta-chakki",
-            "price": 11499,
-            "image": "/assets/images/saffron-atta-chakki.jpg",
-            "images": [
-                "/assets/images/saffron-atta-chakki-1.jpg",
-                "/assets/images/saffron-atta-chakki-2.jpg"
-            ],
-            "description": "Premium automatic flour mill by Saffron brand",
-            "descriptionHi": "सफ्रान ब्रांड द्वारा प्रीमियम स्वचालित पिसाई मशीन",
-            "specifications": {
-                "capacity": "Up to 1.2 kg per minute",
-                "power": "800W",
-                "voltage": "220V AC",
-                "warranty": "2 Years",
-                "weight": "12 kg"
-            },
-            "features": [
-                "Compact design",
-                "Low power consumption",
-                "Consistent grinding",
-                "Durable motors",
-                "Free installation"
-            ],
-            "featureHi": [
-                "कॉम्पैक्ट डिजाइन",
-                "कम बिजली की खपत",
-                "सुसंगत पिसाई",
-                "टिकाऊ मोटर्स",
-                "मुफ्त स्थापना"
-            ],
-            "inStock": true,
-            "badge": "Authorized Dealer"
-        },
-        {
-            "id": 3,
-            "name": "24 inch LED TV",
-            "nameHi": "24 इंच LED TV",
-            "category": "led-tv",
-            "price": 8999,
-            "image": "/assets/images/24-led-tv.jpg",
-            "images": [
-                "/assets/images/24-led-tv-1.jpg",
-                "/assets/images/24-led-tv-2.jpg"
-            ],
-            "description": "Compact and reliable 24 inch LED television",
-            "descriptionHi": "कॉम्पैक्ट और विश्वसनीय 24 इंच LED टेलीविजन",
-            "specifications": {
-                "size": "24 inches",
-                "resolution": "1366 x 768 (HD Ready)",
-                "panelType": "IPS LED",
-                "speakers": "2 x 5W stereo",
-                "inputs": "HDMI, USB, VGA",
-                "warranty": "2 Years"
-            },
-            "features": [
-                "HD Ready display",
-                "Energy efficient",
-                "Multiple connectivity options",
-                "Bright colors",
-                "Wall mount compatible"
-            ],
-            "featureHi": [
-                "HD रेडी डिस्प्ले",
-                "ऊर्जा कुशल",
-                "कई कनेक्टिविटी विकल्प",
-                "चमकीले रंग",
-                "वॉल माउंट संगत"
-            ],
-            "inStock": true
-        },
-        {
-            "id": 4,
-            "name": "32 inch Smart LED TV",
-            "nameHi": "32 इंच स्मार्ट LED TV",
-            "category": "smart-tv",
-            "price": 18999,
-            "image": "/assets/images/32-smart-led-tv.jpg",
-            "images": [
-                "/assets/images/32-smart-led-tv-1.jpg",
-                "/assets/images/32-smart-led-tv-2.jpg",
-                "/assets/images/32-smart-led-tv-3.jpg"
-            ],
-            "description": "32 inch Smart LED TV with built-in apps and WiFi",
-            "descriptionHi": "बिल्ट-इन ऐप्स और WiFi के साथ 32 इंच स्मार्ट LED TV",
-            "specifications": {
-                "size": "32 inches",
-                "resolution": "1920 x 1080 (Full HD)",
-                "panelType": "VA LED",
-                "os": "Android TV",
-                "speakers": "2 x 10W stereo",
-                "inputs": "HDMI x2, USB, VGA",
-                "warranty": "3 Years"
-            },
-            "features": [
-                "Full HD (1080p)",
-                "Android TV with pre-installed apps",
-                "Built-in WiFi and Bluetooth",
-                "Voice control ready",
-                "High refresh rate",
-                "Multiple HDMI ports"
-            ],
-            "featureHi": [
-                "Full HD (1080p)",
-                "पूर्व-स्थापित ऐप्स के साथ Android TV",
-                "बिल्ट-इन WiFi और Bluetooth",
-                "वॉयस कंट्रोल तैयार",
-                "उच्च रिफ्रेश दर",
-                "कई HDMI पोर्ट"
-            ],
-            "inStock": true,
-            "badge": "Best Seller"
-        },
-        {
-            "id": 5,
-            "name": "TV Repair Service",
-            "nameHi": "TV मरम्मत सेवा",
-            "category": "repair-services",
-            "price": 0,
-            "image": "/assets/images/tv-repair-service.jpg",
-            "description": "Professional TV repair and maintenance services",
-            "descriptionHi": "पेशेवर TV मरम्मत और रखरखाव सेवाएं",
-            "specifications": {
-                "availability": "Monday to Saturday, 9 AM - 6 PM",
-                "serviceType": "Onsite & Offsite",
-                "warranty": "Service warranty on repairs"
-            },
-            "features": [
-                "Expert technicians with 20+ years experience",
-                "Quick turnaround time",
-                "Home service available",
-                "All types of TVs covered",
-                "Competitive pricing",
-                "Service warranty included"
-            ],
-            "featureHi": [
-                "20+ साल के अनुभव के साथ विशेषज्ञ तकनीशियन",
-                "तेज़ समय में सेवा",
-                "होम सर्विस उपलब्ध",
-                "सभी प्रकार के TV कवर किए गए",
-                "प्रतिस्पर्धी मूल्य निर्धारण",
-                "सेवा वारंटी शामिल"
-            ],
-            "inStock": true,
-            "badge": "Popular Service"
-        }
-    ]
+  "categories": [
+    {
+      "id": "atta-chakki",
+      "name": "Atta Chakki Machines",
+      "nameHi": "आटा चक्की मशीनें"
+    },
+    {
+      "id": "led-tv",
+      "name": "LED TVs",
+      "nameHi": "LED TV"
+    },
+    {
+      "id": "smart-tv",
+      "name": "Smart TVs",
+      "nameHi": "स्मार्ट TV"
+    },
+    {
+      "id": "repair-services",
+      "name": "Repair Services",
+      "nameHi": "रिपेयर सेवाएं"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Orient Automatic Atta Chakki",
+      "nameHi": "ओरिएंट ऑटोमैटिक आटा चक्की",
+      "category": "atta-chakki",
+      "categoryLabel": "Atta Chakki",
+      "price": 12999,
+      "image": "/assets/images/orient-atta.svg",
+      "images": [
+        "/assets/images/orient-atta.svg",
+        "/assets/images/hero-showcase.svg",
+        "/assets/images/shop-front.svg"
+      ],
+      "description": "Authorized Orient fully automatic atta chakki with high grinding efficiency and low noise operation.",
+      "shortSpecs": "1.5 kg/min | 1000W | 2 Years Warranty",
+      "specifications": {
+        "capacity": "Up to 1.5 kg per minute",
+        "motor": "1000W Copper Motor",
+        "body": "Heavy Duty Build",
+        "warranty": "2 Years",
+        "installation": "Local Installation Support"
+      },
+      "features": [
+        "Fully automatic operation",
+        "Stable grinding quality",
+        "Low vibration",
+        "Easy maintenance",
+        "Suitable for home families"
+      ],
+      "badge": "Authorized Dealer"
+    },
+    {
+      "id": 2,
+      "name": "Saffron Automatic Atta Chakki",
+      "nameHi": "सैफ्रन ऑटोमैटिक आटा चक्की",
+      "category": "atta-chakki",
+      "categoryLabel": "Atta Chakki",
+      "price": 11499,
+      "image": "/assets/images/saffron-atta.svg",
+      "images": [
+        "/assets/images/saffron-atta.svg",
+        "/assets/images/hero-showcase.svg"
+      ],
+      "description": "Saffron domestic flour mill model with compact body and reliable output for daily household use.",
+      "shortSpecs": "1.2 kg/min | 850W | 2 Years Warranty",
+      "specifications": {
+        "capacity": "Up to 1.2 kg per minute",
+        "motor": "850W Efficient Motor",
+        "body": "Compact Design",
+        "warranty": "2 Years",
+        "installation": "Demo Included"
+      },
+      "features": [
+        "User-friendly operation",
+        "Power efficient",
+        "Compact footprint",
+        "Smooth grinding",
+        "Trusted brand support"
+      ],
+      "badge": "Popular"
+    },
+    {
+      "id": 3,
+      "name": "24 inch LED TV",
+      "nameHi": "24 इंच LED TV",
+      "category": "led-tv",
+      "categoryLabel": "LED TV",
+      "price": 8999,
+      "image": "/assets/images/tv-24.svg",
+      "images": [
+        "/assets/images/tv-24.svg",
+        "/assets/images/gallery-shop.svg"
+      ],
+      "description": "24 inch LED TV model ideal for bedrooms and shops with clear display and multi-port connectivity.",
+      "shortSpecs": "24 inch | HD Ready | HDMI + USB",
+      "specifications": {
+        "screenSize": "24 inch",
+        "resolution": "HD Ready",
+        "ports": "HDMI, USB, AV",
+        "audio": "Stereo Speakers",
+        "warranty": "1-2 Years (Model Based)"
+      },
+      "features": [
+        "Bright panel",
+        "Compact size",
+        "Energy efficient",
+        "Wall mount ready",
+        "Good value"
+      ],
+      "badge": "Best Value"
+    },
+    {
+      "id": 4,
+      "name": "32 inch Smart LED TV",
+      "nameHi": "32 इंच स्मार्ट LED TV",
+      "category": "smart-tv",
+      "categoryLabel": "Smart TV",
+      "price": 18999,
+      "image": "/assets/images/tv-32-smart.svg",
+      "images": [
+        "/assets/images/tv-32-smart.svg",
+        "/assets/images/gallery-shop.svg"
+      ],
+      "description": "32 inch smart LED TV with streaming apps, WiFi connectivity, and full-HD viewing experience.",
+      "shortSpecs": "32 inch | Smart Apps | WiFi",
+      "specifications": {
+        "screenSize": "32 inch",
+        "resolution": "Full HD",
+        "platform": "Smart OS",
+        "connectivity": "WiFi + HDMI",
+        "warranty": "2-3 Years (Model Based)"
+      },
+      "features": [
+        "Streaming app support",
+        "Wireless screen options",
+        "Clear audio output",
+        "Slim design",
+        "Family entertainment"
+      ],
+      "badge": "Best Seller"
+    },
+    {
+      "id": 5,
+      "name": "TV Repair Service",
+      "nameHi": "TV रिपेयर सेवा",
+      "category": "repair-services",
+      "categoryLabel": "Repair Service",
+      "price": 0,
+      "image": "/assets/images/repair-service.svg",
+      "images": [
+        "/assets/images/repair-service.svg",
+        "/assets/images/gallery-repair.svg"
+      ],
+      "description": "Repairing for CRT/LED/Smart TVs including power issues, display issues, and board-level troubleshooting.",
+      "shortSpecs": "Motherboard | Panel | Smart TV",
+      "specifications": {
+        "coverage": "All TV Types",
+        "support": "Shop + Home Visit",
+        "diagnosis": "Professional Testing",
+        "warranty": "Service Warranty on Work"
+      },
+      "features": [
+        "Experienced technician support",
+        "Transparent service guidance",
+        "Affordable local service",
+        "Quick turnaround",
+        "Home pickup options"
+      ],
+      "badge": "Trusted Service"
+    },
+    {
+      "id": 6,
+      "name": "Installation & Home Service",
+      "nameHi": "इंस्टॉलेशन और होम सर्विस",
+      "category": "repair-services",
+      "categoryLabel": "Support Service",
+      "price": 0,
+      "image": "/assets/images/installation.svg",
+      "images": [
+        "/assets/images/installation.svg",
+        "/assets/images/gallery-installation.svg"
+      ],
+      "description": "Installation and servicing support for TV units and atta chakki machines in local service area.",
+      "shortSpecs": "On-site | Demo | Support",
+      "specifications": {
+        "region": "Biraul and Nearby",
+        "timing": "Business Hours",
+        "serviceType": "Installation + Checkup",
+        "booking": "Call or WhatsApp"
+      },
+      "features": [
+        "Clean installation",
+        "Usage demo",
+        "Safety checks",
+        "Customer-friendly support",
+        "Repeat service available"
+      ],
+      "badge": "Local Support"
+    }
+  ]
 }

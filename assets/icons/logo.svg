@@ -1,0 +1,6 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='220' height='54' viewBox='0 0 220 54' role='img' aria-label='R K Electronics Logo'>
+  <rect width='54' height='54' rx='12' fill='#1E3A8A'/>
+  <path d='M16 39V15h10c8 0 12 4 12 10 0 4-2 7-5.5 8.8L38 39h-8.5l-4.6-4.7H24V39h-8zm8-11h3.6c2.3 0 3.6-1.2 3.6-3s-1.3-3-3.6-3H24v6z' fill='white'/>
+  <text x='66' y='25' font-family='Poppins, Arial, sans-serif' font-size='18' font-weight='700' fill='#0F172A'>R K Electronics</text>
+  <text x='66' y='43' font-family='Inter, Arial, sans-serif' font-size='11' fill='#475569'>Electronics & Atta Chakki</text>
+</svg>

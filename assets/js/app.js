@@ -1,416 +1,535 @@
-/**
- * Main Application File
- * Initializes all components and handles global app logic
- */
+/* app.js - global app bootstrap and page feature modules */
+const APP = {
+  async init() {
+    Theme.init();
+    this.renderLayout();
+    this.bindGlobalEvents();
+    this.bindFloatingActions();
+    this.bindMapEmbeds();
+    this.bindSocialLinks();
+    this.bindCounters();
+    this.bindReveal();
+    this.bindLightbox();
+    this.bindTestimonialAutoScroll();
 
-// Initialize app when DOM is ready
-document.addEventListener("DOMContentLoaded", function () {
-    initializeApp();
-});
+    await this.initPageModules();
+    this.applyLanguage(localStorage.getItem("language") || CONFIG.site.defaultLanguage);
+    injectSchema("schema-local-business", buildLocalBusinessSchema());
+  },
 
-/**
- * Initialize application
- */
-function initializeApp() {
-    console.log("R K Electronics - Initializing Application");
+  // Inject shared header and footer for component-style reuse.
+  renderLayout() {
+    const headerSlot = document.querySelector("[data-site-header]");
+    const footerSlot = document.querySelector("[data-site-footer]");
+    const page = document.body.dataset.page || "home";
 
-    // Initialize modules
-    initializeTheme();
-    initializeLanguage();
-    initializeNavigation();
-    initializeScrollReveal();
-    initializeWhatsAppButtons();
-    initializeFloatingButton();
-    initializeScrollToTop();
-
-    // Load products if on product page
-    if (document.querySelector("[data-products-container]")) {
-        loadProducts();
+    if (headerSlot) {
+      headerSlot.innerHTML = `
+        <header class="site-header">
+          <div class="container nav-wrap">
+            <a class="brand" href="/" aria-label="R K Electronics Home">
+              <img src="/assets/icons/logo.svg" alt="R K Electronics logo" />
+            </a>
+            <nav class="nav-links hide-mobile-nav" aria-label="Main Navigation">
+              ${this.navLink("/", "nav_home", page === "home")}
+              ${this.navLink("/pages/products.html", "nav_products", page === "products" || page === "product-detail")}
+              ${this.navLink("/pages/services.html", "nav_services", page === "services")}
+              ${this.navLink("/pages/gallery.html", "nav_gallery", page === "gallery")}
+              ${this.navLink("/pages/about.html", "nav_about", page === "about")}
+              ${this.navLink("/pages/faq.html", "nav_faq", page === "faq")}
+              ${this.navLink("/pages/contact.html", "nav_contact", page === "contact")}
+            </nav>
+            <div class="flex items-center gap-2">
+              <div class="social-inline hide-mobile" aria-label="Social Links">
+                <a class="social-chip" data-social="facebook" href="#" aria-label="Facebook">f</a>
+                <a class="social-chip" data-social="instagram" href="#" aria-label="Instagram">◎</a>
+                <a class="social-chip" data-social="whatsapp" href="#" aria-label="WhatsApp">◉</a>
+              </div>
+              <select class="select-control" data-language-switch aria-label="Language switch">
+                <option value="en">EN</option>
+                <option value="hi">HI</option>
+              </select>
+              <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">◐</button>
+              <button class="icon-btn mobile-menu-toggle" type="button" data-menu-toggle aria-label="Toggle menu" aria-expanded="false">☰</button>
+            </div>
+          </div>
+          <div class="container mobile-menu" data-mobile-menu>
+            ${this.mobileNavLink("/", "nav_home")}
+            ${this.mobileNavLink("/pages/products.html", "nav_products")}
+            ${this.mobileNavLink("/pages/services.html", "nav_services")}
+            ${this.mobileNavLink("/pages/gallery.html", "nav_gallery")}
+            ${this.mobileNavLink("/pages/about.html", "nav_about")}
+            ${this.mobileNavLink("/pages/faq.html", "nav_faq")}
+            ${this.mobileNavLink("/pages/contact.html", "nav_contact")}
+          </div>
+        </header>
+      `;
     }
 
-    // Setup event listeners
-    setupEventListeners();
-}
+    if (footerSlot) {
+      footerSlot.innerHTML = `
+        <footer class="footer">
+          <div class="container grid grid-3 gap-4">
+            <div>
+              <h3>R K Electronics</h3>
+              <p data-i18n="footer_text">Trusted electronics showroom and service center in Biraul, Darbhanga.</p>
+              <p>${CONFIG.business.fullAddress}</p>
+              <p>
+                <a href="tel:${this.cleanPhone(CONFIG.business.phones[0])}">${CONFIG.business.phones[0]}</a><br />
+                <a href="tel:${this.cleanPhone(CONFIG.business.phones[1])}">${CONFIG.business.phones[1]}</a>
+              </p>
+            </div>
 
-/**
- * Initialize theme based on user preference or saved setting
- */
-function initializeTheme() {
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-    ).matches;
-    const theme = savedTheme || (prefersDark ? "dark" : "light");
+            <div>
+              <h3 data-i18n="footer_company">Company</h3>
+              <p><a href="/pages/about.html" data-i18n="nav_about">About</a></p>
+              <p><a href="/pages/products.html" data-i18n="nav_products">Products</a></p>
+              <p><a href="/pages/services.html" data-i18n="nav_services">Services</a></p>
+              <p><a href="/pages/contact.html" data-i18n="nav_contact">Contact</a></p>
+            </div>
 
-    setTheme(theme);
-
-    // Listen for system theme changes
-    window
-        .matchMedia("(prefers-color-scheme: dark)")
-        .addEventListener("change", (e) => {
-            if (!localStorage.getItem("theme")) {
-                setTheme(e.matches ? "dark" : "light");
-            }
-        });
-}
-
-/**
- * Initialize language from saved preference
- */
-function initializeLanguage() {
-    const savedLanguage = localStorage.getItem("language") || "en";
-    const html = document.documentElement;
-    html.lang = savedLanguage;
-    updatePageTranslations(savedLanguage);
-}
-
-/**
- * Initialize navigation interactions
- */
-function initializeNavigation() {
-    const hamburger = document.querySelector("[data-hamburger]");
-    const navMenu = document.querySelector("[data-nav-menu]");
-    const navLinks = document.querySelectorAll("[data-nav-link]");
-
-    if (hamburger && navMenu) {
-        hamburger.addEventListener("click", function () {
-            navMenu.classList.toggle("active");
-            hamburger.classList.toggle("active");
-        });
+            <div>
+              <h3 data-i18n="footer_follow">Follow Us</h3>
+              <div class="social-inline mb-2">
+                <a class="social-chip" data-social="facebook" href="#" aria-label="Facebook">f</a>
+                <a class="social-chip" data-social="instagram" href="#" aria-label="Instagram">◎</a>
+                <a class="social-chip" data-social="whatsapp" href="#" aria-label="WhatsApp">◉</a>
+                <a class="social-chip" data-social="youtube" href="#" aria-label="YouTube">▶</a>
+              </div>
+              <p>${CONFIG.hours.weekdays}</p>
+              <p>${CONFIG.hours.sunday}</p>
+            </div>
+          </div>
+          <div class="container mt-4">
+            <p>© <span data-year></span> ${CONFIG.site.name}. <span data-i18n="copyright">All Rights Reserved</span>.</p>
+          </div>
+        </footer>
+      `;
     }
 
-    // Close menu when link is clicked
-    navLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-            navMenu?.classList.remove("active");
-            hamburger?.classList.remove("active");
-        });
+    document.querySelectorAll("[data-year]").forEach((el) => {
+      el.textContent = new Date().getFullYear();
     });
+  },
 
-    // Close menu when clicking outside
-    document.addEventListener("click", (e) => {
-        if (!e.target.closest("[data-nav-wrapper]")) {
-            navMenu?.classList.remove("active");
-            hamburger?.classList.remove("active");
-        }
+  navLink(href, key, active) {
+    return `<a class="nav-link ${active ? "is-active" : ""}" href="${href}" data-i18n="${key}">${t(key, "en")}</a>`;
+  },
+
+  mobileNavLink(href, key) {
+    return `<a class="mobile-link" href="${href}" data-i18n="${key}">${t(key, "en")}</a>`;
+  },
+
+  // Wire core click/change events once.
+  bindGlobalEvents() {
+    const toggle = document.querySelector("[data-theme-toggle]");
+    const switcher = document.querySelector("[data-language-switch]");
+    const menuToggle = document.querySelector("[data-menu-toggle]");
+    const mobileMenu = document.querySelector("[data-mobile-menu]");
+
+    if (toggle) toggle.addEventListener("click", () => Theme.toggle());
+
+    if (switcher) {
+      const savedLang = localStorage.getItem("language") || CONFIG.site.defaultLanguage;
+      switcher.value = savedLang;
+      switcher.addEventListener("change", (e) => {
+        this.applyLanguage(e.target.value);
+      });
+    }
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener("click", () => {
+        mobileMenu.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(mobileMenu.classList.contains("open")));
+      });
+    }
+
+    document.querySelectorAll("[data-contact-form]").forEach((form) => {
+      form.addEventListener("submit", (event) => this.handleContactSubmit(event));
     });
-}
+  },
 
-/**
- * Initialize scroll reveal animations
- */
-function initializeScrollReveal() {
-    const revealElements = document.querySelectorAll(".scroll-reveal");
+  // Render floating action buttons and sticky mobile CTA.
+  bindFloatingActions() {
+    if (!document.querySelector(".floating-whatsapp")) {
+      const wa = document.createElement("a");
+      wa.href = CONFIG.social.whatsapp;
+      wa.target = "_blank";
+      wa.rel = "noopener noreferrer";
+      wa.className = "floating-whatsapp";
+      wa.setAttribute("aria-label", "Chat on WhatsApp");
+      wa.textContent = "◉";
+      document.body.appendChild(wa);
+    }
 
-    if (revealElements.length === 0) return;
+    if (!document.querySelector(".floating-call")) {
+      const call = document.createElement("a");
+      call.href = `tel:${this.cleanPhone(CONFIG.business.phones[0])}`;
+      call.className = "floating-call";
+      call.setAttribute("aria-label", "Call R K Electronics");
+      call.textContent = "☎";
+      document.body.appendChild(call);
+    }
 
-    const revealOnScroll = () => {
-        revealElements.forEach((element) => {
-            const elementTop = element.getBoundingClientRect().top;
-            const elementBottom = element.getBoundingClientRect().bottom;
-            const isVisible =
-                elementTop < window.innerHeight && elementBottom > 0;
+    if (!document.querySelector(".scroll-top")) {
+      const top = document.createElement("button");
+      top.className = "scroll-top";
+      top.type = "button";
+      top.setAttribute("aria-label", "Scroll to top");
+      top.textContent = "↑";
+      top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      document.body.appendChild(top);
 
-            if (isVisible) {
-                element.classList.add("active");
-            }
-        });
+      window.addEventListener("scroll", () => {
+        top.classList.toggle("show", window.scrollY > 350);
+      });
+    }
+
+    if (!document.querySelector(".sticky-enquiry")) {
+      const sticky = document.createElement("div");
+      sticky.className = "sticky-enquiry";
+      sticky.innerHTML = `
+        <a class="btn btn-dark" href="tel:${this.cleanPhone(CONFIG.business.phones[0])}" data-i18n="cta_call">Call Now</a>
+        <a class="btn btn-primary" href="${CONFIG.social.whatsapp}" target="_blank" rel="noopener noreferrer" data-i18n="cta_whatsapp">WhatsApp Enquiry</a>
+      `;
+      document.body.appendChild(sticky);
+    }
+  },
+
+  // Attach social URLs from config in one place.
+  bindSocialLinks() {
+    const map = {
+      facebook: CONFIG.social.facebook,
+      instagram: CONFIG.social.instagram,
+      whatsapp: CONFIG.social.whatsapp,
+      youtube: CONFIG.social.youtube
     };
 
-    // Use Intersection Observer for better performance
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("active");
-                }
-            });
-        });
-
-        revealElements.forEach((el) => observer.observe(el));
-    } else {
-        window.addEventListener("scroll", revealOnScroll);
-        revealOnScroll();
-    }
-}
-
-/**
- * Initialize WhatsApp buttons
- */
-function initializeWhatsAppButtons() {
-    const whatsappButtons = document.querySelectorAll("[data-whatsapp-btn]");
-
-    whatsappButtons.forEach((btn) => {
-        btn.addEventListener("click", function (e) {
-            e.preventDefault();
-            const phone = this.dataset.whatsappBtn;
-            const message =
-                this.dataset.message ||
-                "Hello, I am interested in your products.";
-            const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
-            window.open(whatsappUrl, "_blank");
-        });
+    document.querySelectorAll("[data-social]").forEach((el) => {
+      const key = el.getAttribute("data-social");
+      if (map[key]) {
+        el.href = map[key];
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      }
     });
-}
+  },
 
-/**
- * Initialize floating WhatsApp button
- */
-function initializeFloatingButton() {
-    const floatingBtn = document.querySelector("[data-floating-whatsapp]");
+  // Apply map embed url for all map iframes.
+  bindMapEmbeds() {
+    document.querySelectorAll("iframe[data-map]").forEach((frame) => {
+      frame.src = CONFIG.business.mapEmbedUrl;
+      frame.loading = "lazy";
+      frame.referrerPolicy = "no-referrer-when-downgrade";
+    });
+  },
 
-    if (floatingBtn) {
-        const phone = floatingBtn.dataset.floatingWhatsapp;
-        const message =
-            floatingBtn.dataset.message ||
-            "Hello, I would like to know more about R K Electronics.";
+  // Animate trust stats when visible.
+  bindCounters() {
+    const counters = document.querySelectorAll("[data-counter]");
+    if (!counters.length) return;
 
-        floatingBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            const encodedMessage = encodeURIComponent(message);
-            const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
-            window.open(whatsappUrl, "_blank");
-        });
-    }
-}
+    const runCounter = (el) => {
+      const target = Number(el.dataset.counter || 0);
+      const suffix = el.dataset.suffix || "";
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 60));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = `${current}${suffix}`;
+      }, 20);
+    };
 
-/**
- * Initialize scroll to top button
- */
-function initializeScrollToTop() {
-    const scrollBtn = document.querySelector("[data-scroll-top]");
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          runCounter(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
 
-    if (scrollBtn) {
-        window.addEventListener("scroll", () => {
-            if (window.scrollY > 300) {
-                scrollBtn.classList.add("visible");
-            } else {
-                scrollBtn.classList.remove("visible");
-            }
-        });
+    counters.forEach((counter) => observer.observe(counter));
+  },
 
-        scrollBtn.addEventListener("click", () => {
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth",
-            });
-        });
-    }
-}
+  // Add reveal animation on scroll.
+  bindReveal() {
+    const nodes = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("in");
+      });
+    }, { threshold: 0.16 });
 
-/**
- * Setup global event listeners
- */
-function setupEventListeners() {
-    // Theme toggle
-    const themeToggle = document.querySelector("[data-theme-toggle]");
-    if (themeToggle) {
-        themeToggle.addEventListener("click", function () {
-            const currentTheme =
-                document.documentElement.getAttribute("data-theme");
-            const newTheme = currentTheme === "dark" ? "light" : "dark";
-            setTheme(newTheme);
-            localStorage.setItem("theme", newTheme);
-        });
-    }
+    nodes.forEach((node) => observer.observe(node));
+  },
 
-    // Language toggle
-    const languageToggle = document.querySelector("[data-language-toggle]");
-    if (languageToggle) {
-        languageToggle.addEventListener("change", function () {
-            setLanguage(this.value);
-        });
-    }
+  // Setup gallery lightbox.
+  bindLightbox() {
+    document.querySelectorAll("[data-lightbox]").forEach((img) => {
+      img.addEventListener("click", () => {
+        const overlay = document.createElement("div");
+        overlay.className = "lightbox";
+        overlay.innerHTML = `<img src="${img.src}" alt="${img.alt}" />`;
+        overlay.addEventListener("click", () => overlay.remove());
+        document.body.appendChild(overlay);
+      });
+    });
+  },
 
-    // Contact form submission
-    const contactForm = document.querySelector("[data-contact-form]");
-    if (contactForm) {
-        contactForm.addEventListener("submit", handleContactFormSubmit);
-    }
+  // Auto-scroll testimonial track for subtle motion.
+  bindTestimonialAutoScroll() {
+    const track = document.querySelector("[data-testimonial-track]");
+    if (!track) return;
 
-    // Product filters
-    const filterButtons = document.querySelectorAll("[data-filter]");
-    if (filterButtons.length > 0) {
-        filterButtons.forEach((btn) => {
-            btn.addEventListener("click", function () {
-                const category = this.dataset.filter;
-                filterProducts(category);
+    let index = 0;
+    setInterval(() => {
+      const cards = track.children.length;
+      if (!cards) return;
+      index = (index + 1) % cards;
+      track.scrollTo({ left: track.clientWidth * index, behavior: "smooth" });
+    }, 3500);
+  },
 
-                // Update active state
-                filterButtons.forEach((b) => b.classList.remove("active"));
-                this.classList.add("active");
-            });
-        });
-    }
-}
-
-/**
- * Handle contact form submission
- */
-function handleContactFormSubmit(e) {
-    e.preventDefault();
-
-    const form = e.target;
-    const name = form.querySelector('[name="name"]')?.value;
-    const phone = form.querySelector('[name="phone"]')?.value;
-    const message = form.querySelector('[name="message"]')?.value;
+  // Submit contact form as WhatsApp prefilled enquiry.
+  handleContactSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const name = form.querySelector("[name='name']")?.value?.trim();
+    const phone = form.querySelector("[name='mobile']")?.value?.trim();
+    const interest = form.querySelector("[name='interest']")?.value?.trim() || "General Enquiry";
+    const message = form.querySelector("[name='message']")?.value?.trim() || "";
 
     if (!name || !phone) {
-        alert("Please fill in all required fields");
-        return;
+      window.alert("Please fill Name and Mobile.");
+      return;
     }
 
-    // Create WhatsApp message
-    const whatsappMessage = `*New Inquiry from Website*\n\nName: ${name}\nPhone: ${phone}\nMessage: ${message}`;
-    const encodedMessage = encodeURIComponent(whatsappMessage);
-    const businessPhone = CONFIG.business.whatsapp[0].replace("+", "");
-    const whatsappUrl = `https://wa.me/${businessPhone}?text=${encodedMessage}`;
-
-    // Redirect to WhatsApp or show success message
-    window.open(whatsappUrl, "_blank");
+    const text = `Hello R K Electronics,\n\nName: ${name}\nMobile: ${phone}\nProduct Interest: ${interest}\nMessage: ${message}`;
+    const link = `https://wa.me/${CONFIG.business.whatsappNumbers[0]}?text=${encodeURIComponent(text)}`;
+    window.open(link, "_blank", "noopener");
     form.reset();
+  },
 
-    // Show success message
-    const successMsg = document.createElement("div");
-    successMsg.className = "alert alert-success";
-    successMsg.textContent =
-        "Thank you! Your enquiry has been sent via WhatsApp.";
-    form.parentElement.insertBefore(successMsg, form);
+  // Initialize page-specific modules.
+  async initPageModules() {
+    const page = document.body.dataset.page;
 
-    setTimeout(() => {
-        successMsg.remove();
-    }, 3000);
-}
-
-/**
- * Load products dynamically
- */
-function loadProducts() {
-    const container = document.querySelector("[data-products-container]");
-
-    fetch("/data/products.json")
-        .then((response) => response.json())
-        .then((data) => {
-            window.productsData = data;
-            displayProducts(data.products);
-        })
-        .catch((error) => {
-            console.error("Error loading products:", error);
-            container.innerHTML =
-                "<p>Error loading products. Please try again.</p>";
-        });
-}
-
-/**
- * Display products in container
- */
-function displayProducts(products) {
-    const container = document.querySelector("[data-products-container]");
-    container.innerHTML = "";
-
-    products.forEach((product, index) => {
-        const productCard = createProductCard(product);
-        productCard.style.animationDelay = `${index * 0.1}s`;
-        container.appendChild(productCard);
-    });
-}
-
-/**
- * Create product card element
- */
-function createProductCard(product) {
-    const card = document.createElement("div");
-    card.className = "product-card scroll-reveal";
-    card.innerHTML = `
-    <div class="product-image-container">
-      <img src="${product.image}" alt="${product.name}" loading="lazy">
-      ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
-    </div>
-    <div class="product-info">
-      <span class="product-category">${product.category}</span>
-      <h3 class="product-name">${product.name}</h3>
-      ${product.price > 0 ? `<div class="product-price">₹${product.price.toLocaleString()}</div>` : ""}
-      <p class="product-description">${product.description}</p>
-      <div class="product-actions">
-        <a href="/pages/product-detail.html?id=${product.id}" class="btn btn-primary btn-sm">View Details</a>
-        <button class="btn btn-accent btn-sm" data-whatsapp-btn="${CONFIG.business.whatsapp[0]}" data-message="Hello, I am interested in ${product.name} from R K Electronics.">
-          WhatsApp
-        </button>
-      </div>
-    </div>
-  `;
-
-    // Reinitialize WhatsApp button
-    const whatsappBtn = card.querySelector("[data-whatsapp-btn]");
-    whatsappBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        const phone = this.dataset.whatsappBtn;
-        const message = this.dataset.message;
-        const encodedMessage = encodeURIComponent(message);
-        const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
-        window.open(whatsappUrl, "_blank");
-    });
-
-    return card;
-}
-
-/**
- * Filter products by category
- */
-function filterProducts(category) {
-    const products = window.productsData?.products || [];
-    const filtered =
-        category === "all"
-            ? products
-            : products.filter((p) => p.category === category);
-    displayProducts(filtered);
-}
-
-/**
- * Set theme
- */
-function setTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-
-    // Update toggle switch if exists
-    const themeToggle = document.querySelector("[data-theme-toggle]");
-    if (themeToggle) {
-        themeToggle.checked = theme === "dark";
+    if (["home", "products", "product-detail"].includes(page)) {
+      await productStore.init();
     }
 
-    // Trigger custom event
-    window.dispatchEvent(
-        new CustomEvent("themeChanged", { detail: { theme } }),
-    );
-}
+    if (page === "home") this.renderHomeProducts();
+    if (page === "products") this.renderProductsPage();
+    if (page === "product-detail") this.renderProductDetail();
+    if (page === "faq") this.addFaqSchemaFromDom();
+  },
 
-/**
- * Utility: Add page transition animation
- */
-function pageTransition(duration = 300) {
-    const overlay = document.createElement("div");
-    overlay.style.cssText = `
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--primary);
-    z-index: 9999;
-    animation: fadeOut ${duration}ms ease-in-out forwards;
-  `;
-    document.body.appendChild(overlay);
-}
+  // Render featured cards on home.
+  renderHomeProducts() {
+    const root = document.querySelector("[data-featured-products]");
+    if (!root) return;
 
-// Export for use in other modules
-if (typeof module !== "undefined" && module.exports) {
-    module.exports = {
-        initializeApp,
-        setTheme,
-        loadProducts,
-        displayProducts,
-        filterProducts,
+    const featuredIds = [1, 2, 3, 4];
+    const items = productStore.products.filter((item) => featuredIds.includes(item.id));
+    root.innerHTML = items.map((item) => productStore.cardTemplate(item)).join("");
+    this.bindQuickView();
+  },
+
+  // Render products listing with category filter chips.
+  renderProductsPage() {
+    const container = document.querySelector("[data-products-grid]");
+    const chips = document.querySelectorAll("[data-filter]");
+    const skeleton = document.querySelector("[data-products-skeleton]");
+    if (!container) return;
+
+    if (skeleton) skeleton.style.display = "none";
+
+    const render = (category = "all") => {
+      const items = productStore.filter(category);
+      container.innerHTML = items.map((item) => productStore.cardTemplate(item)).join("");
+      this.bindQuickView();
+      this.bindReveal();
+      this.applyLanguage(localStorage.getItem("language") || CONFIG.site.defaultLanguage);
     };
-}
+
+    render("all");
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((node) => node.classList.remove("active"));
+        chip.classList.add("active");
+        render(chip.dataset.filter);
+      });
+    });
+  },
+
+  // Render product detail based on query id.
+  renderProductDetail() {
+    const id = new URLSearchParams(window.location.search).get("id") || "1";
+    const product = productStore.getById(id);
+    const root = document.querySelector("[data-product-detail]");
+    if (!root || !product) return;
+
+    const images = product.images?.length ? product.images : [product.image];
+
+    root.innerHTML = `
+      <div class="grid grid-2 gap-4">
+        <div>
+          <div class="card">
+            <img id="main-detail-image" src="${images[0]}" alt="${product.name}" class="rounded-lg" data-lightbox />
+          </div>
+          <div class="grid grid-3 mt-2">
+            ${images.map((img, idx) => `<button class="btn btn-soft" type="button" data-thumb="${idx}"><img src="${img}" alt="${product.name} view ${idx + 1}" /></button>`).join("")}
+          </div>
+        </div>
+
+        <div class="detail-sticky">
+          <div class="badge-inline">${product.badge || "Popular"}</div>
+          <h1 class="mt-2">${product.name}</h1>
+          <p>${product.description}</p>
+          <p class="product-price">${product.price > 0 ? `₹${product.price.toLocaleString("en-IN")}` : "Price on Request"}</p>
+          <div class="product-actions mb-3">
+            <a class="btn btn-primary" href="${productStore.whatsappLink(product.name)}" target="_blank" rel="noopener noreferrer" data-i18n="cta_enquire_whatsapp">Enquire on WhatsApp</a>
+            <a class="btn btn-soft" href="tel:${this.cleanPhone(CONFIG.business.phones[0])}" data-i18n="cta_call">Call Now</a>
+          </div>
+          <div class="card">
+            <h3>Specifications</h3>
+            ${Object.entries(product.specifications || {}).map(([key, value]) => `<p><strong>${this.toTitleCase(key)}:</strong> ${value}</p>`).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2 gap-4 mt-4">
+        <article class="card">
+          <h3>Features</h3>
+          <ul>
+            ${(product.features || []).map((feature) => `<li>${feature}</li>`).join("")}
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Benefits</h3>
+          <ul>
+            <li>Trusted local dealer support</li>
+            <li>Installation assistance available</li>
+            <li>Fast service response in local area</li>
+            <li>Guidance by experienced technicians</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="grid grid-3 gap-3 mt-4">
+        <article class="card"><h4>Warranty Info</h4><p>Brand warranty and service commitment explained at purchase.</p></article>
+        <article class="card"><h4>Installation Support</h4><p>On-site demo and basic setup support for local customers.</p></article>
+        <article class="card"><h4>Service Availability</h4><p>Home support available based on distance and schedule.</p></article>
+      </div>
+
+      <section class="mt-4">
+        <h2>Product FAQs</h2>
+        <div class="grid gap-2">
+          <details class="faq-item" open><summary class="faq-question">Do you provide installation for this product?</summary><p class="faq-answer">Yes, local installation and usage guidance are available.</p></details>
+          <details class="faq-item"><summary class="faq-question">Is warranty support available?</summary><p class="faq-answer">Yes, manufacturer/service warranty guidance is provided at purchase.</p></details>
+          <details class="faq-item"><summary class="faq-question">Can I book through WhatsApp?</summary><p class="faq-answer">Yes, use the enquiry button for instant WhatsApp communication.</p></details>
+        </div>
+      </section>
+
+      <section class="mt-4">
+        <h2>Customer Reviews</h2>
+        <div class="grid grid-3">
+          <div class="card"><p>"Genuine product and very good service."</p><strong>- Local Buyer</strong></div>
+          <div class="card"><p>"TV repair done quickly and honestly."</p><strong>- Darbhanga Customer</strong></div>
+          <div class="card"><p>"Installation support was very helpful."</p><strong>- Biraul Family</strong></div>
+        </div>
+      </section>
+
+      <section class="mt-4">
+        <h2>Related Products</h2>
+        <div class="product-grid" data-related-products></div>
+      </section>
+    `;
+
+    const mainImage = document.getElementById("main-detail-image");
+    root.querySelectorAll("[data-thumb]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const index = Number(btn.dataset.thumb);
+        mainImage.src = images[index];
+      });
+    });
+
+    const relatedRoot = root.querySelector("[data-related-products]");
+    const related = productStore.related(product);
+    relatedRoot.innerHTML = related.map((item) => productStore.cardTemplate(item, false)).join("");
+
+    this.bindLightbox();
+    this.bindReveal();
+    injectSchema("schema-product", buildProductSchema(product));
+  },
+
+  // Open quick view modal from product cards.
+  bindQuickView() {
+    let modal = document.querySelector("[data-quickview-modal]");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.className = "quickview";
+      modal.setAttribute("data-quickview-modal", "");
+      modal.innerHTML = `<div class="quickview-panel" data-quickview-panel></div>`;
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+      document.body.appendChild(modal);
+    }
+
+    document.querySelectorAll("[data-quickview]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const product = productStore.getById(button.dataset.quickview);
+        const panel = modal.querySelector("[data-quickview-panel]");
+        panel.innerHTML = `
+          <img src="${product.image}" alt="${product.name}" />
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+          <p class="product-price">${product.price > 0 ? `₹${product.price.toLocaleString("en-IN")}` : "Price on Request"}</p>
+          <div class="product-actions">
+            <a class="btn btn-soft" href="/pages/product-detail.html?id=${product.id}" data-i18n="cta_view_details">View Details</a>
+            <a class="btn btn-primary" href="${productStore.whatsappLink(product.name)}" target="_blank" rel="noopener noreferrer" data-i18n="cta_enquire_whatsapp">Enquire on WhatsApp</a>
+          </div>
+        `;
+        modal.classList.add("open");
+        this.applyLanguage(localStorage.getItem("language") || CONFIG.site.defaultLanguage);
+      });
+    });
+  },
+
+  // Build FAQ schema from visible faq elements.
+  addFaqSchemaFromDom() {
+    const items = Array.from(document.querySelectorAll("[data-faq-item]"))
+      .map((item) => ({
+        q: item.querySelector("summary")?.textContent?.trim(),
+        a: item.querySelector("p")?.textContent?.trim()
+      }))
+      .filter((it) => it.q && it.a);
+
+    if (items.length) injectSchema("schema-faq", buildFAQSchema(items));
+  },
+
+  applyLanguage(lang) {
+    localStorage.setItem("language", lang);
+    applyTranslations(lang);
+  },
+
+  cleanPhone(phone) {
+    return String(phone).replace(/\s+/g, "");
+  },
+
+  toTitleCase(value) {
+    return String(value).replace(/([A-Z])/g, " $1").replace(/^./, (str) => str.toUpperCase());
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  APP.init().catch((error) => console.error("App init error:", error));
+});
+

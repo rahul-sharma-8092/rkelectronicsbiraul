@@ -1,190 +1,68 @@
-/**
- * Products Manager
- * Handle product loading, filtering, and display
- */
+/* products.js - product loading, filtering and detail utilities */
+class ProductStore {
+  constructor() {
+    this.products = [];
+    this.categories = [];
+  }
 
-class ProductsManager {
-    constructor() {
-        this.products = [];
-        this.filteredProducts = [];
-        this.currentCategory = "all";
-    }
+  // Fetch product catalog from json file.
+  async init() {
+    const response = await fetch("/data/products.json");
+    const data = await response.json();
+    this.products = data.products || [];
+    this.categories = data.categories || [];
+    return data;
+  }
 
-    /**
-     * Load products from JSON
-     */
-    async loadProducts() {
-        try {
-            const response = await fetch("/data/products.json");
-            const data = await response.json();
-            this.products = data.products;
-            this.filteredProducts = this.products;
-            return data;
-        } catch (error) {
-            console.error("Error loading products:", error);
-            return null;
-        }
-    }
+  // Return a product by id.
+  getById(id) {
+    return this.products.find((p) => String(p.id) === String(id));
+  }
 
-    /**
-     * Get product by ID
-     */
-    getProductById(id) {
-        return this.products.find((p) => parseInt(p.id) === parseInt(id));
-    }
+  // Return category-matched products.
+  filter(category) {
+    if (!category || category === "all") return this.products;
+    return this.products.filter((p) => p.category === category);
+  }
 
-    /**
-     * Filter products by category
-     */
-    filterByCategory(category) {
-        this.currentCategory = category;
-        if (category === "all") {
-            this.filteredProducts = this.products;
-        } else {
-            this.filteredProducts = this.products.filter(
-                (p) => p.category === category,
-            );
-        }
-        return this.filteredProducts;
-    }
+  // Return related products by category.
+  related(product, limit = 4) {
+    if (!product) return [];
+    return this.products
+      .filter((item) => item.category === product.category && item.id !== product.id)
+      .slice(0, limit);
+  }
 
-    /**
-     * Search products
-     */
-    search(query) {
-        const searchTerm = query.toLowerCase();
-        return this.products.filter(
-            (p) =>
-                p.name.toLowerCase().includes(searchTerm) ||
-                p.description.toLowerCase().includes(searchTerm) ||
-                (p.category && p.category.toLowerCase().includes(searchTerm)),
-        );
-    }
+  // Build WhatsApp link for a specific product.
+  whatsappLink(productName) {
+    const msg = `Hello, I am interested in ${productName} from R K Electronics.`;
+    return `https://wa.me/${CONFIG.business.whatsappNumbers[0]}?text=${encodeURIComponent(msg)}`;
+  }
 
-    /**
-     * Get related products
-     */
-    getRelatedProducts(productId, limit = 4) {
-        const product = this.getProductById(productId);
-        if (!product) return [];
+  // Build reusable product card html.
+  cardTemplate(product, includeQuickView = true) {
+    const price = product.price && product.price > 0 ? `₹${Number(product.price).toLocaleString("en-IN")}` : "Price on Request";
+    const categoryText = product.categoryLabel || product.category;
 
-        return this.products
-            .filter(
-                (p) => p.id !== productId && p.category === product.category,
-            )
-            .slice(0, limit);
-    }
-
-    /**
-     * Get products by category
-     */
-    getByCategory(category) {
-        return this.products.filter((p) => p.category === category);
-    }
-
-    /**
-     * Get featured products
-     */
-    getFeaturedProducts(limit = 4) {
-        return this.products
-            .filter(
-                (p) =>
-                    p.badge === "Best Seller" || p.badge === "Popular Service",
-            )
-            .slice(0, limit);
-    }
-
-    /**
-     * Get categories
-     */
-    getCategories() {
-        const categories = new Set(this.products.map((p) => p.category));
-        return Array.from(categories);
-    }
-
-    /**
-     * Sort products
-     */
-    sort(sortBy = "name") {
-        const products = [...this.filteredProducts];
-
-        switch (sortBy) {
-            case "price-asc":
-                return products.sort((a, b) => a.price - b.price);
-            case "price-desc":
-                return products.sort((a, b) => b.price - a.price);
-            case "name-asc":
-                return products.sort((a, b) => a.name.localeCompare(b.name));
-            case "name-desc":
-                return products.sort((a, b) => b.name.localeCompare(a.name));
-            case "newest":
-                return products.reverse();
-            default:
-                return products;
-        }
-    }
-
-    /**
-     * Get product count
-     */
-    getProductCount() {
-        return this.filteredProducts.length;
-    }
-
-    /**
-     * Create product card HTML
-     */
-    createProductCard(product) {
-        const card = document.createElement("div");
-        card.className = "product-card scroll-reveal";
-        card.innerHTML = `
-      <div class="product-image-container">
-        <img src="${product.image || "/assets/images/placeholder.jpg"}" alt="${product.name}" loading="lazy">
-        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ""}
-      </div>
-      <div class="product-info">
-        <span class="product-category" data-translate="${product.category}">${product.category}</span>
-        <h3 class="product-name">${product.name}</h3>
-        <p class="product-description">${product.description}</p>
-        ${product.specifications?.capacity ? `<div class="product-specs"><span>${product.specifications.capacity}</span></div>` : ""}
-        ${product.price > 0 ? `<div class="product-price">₹${product.price.toLocaleString()}</div>` : ""}
-        <div class="product-actions">
-          <a href="/pages/product-detail.html?id=${product.id}" class="btn btn-primary btn-sm">View Details</a>
-          <button class="btn btn-accent btn-sm" data-whatsapp-btn="${CONFIG.business.whatsapp[0]}" data-message="Hello, I am interested in ${product.name} from R K Electronics.">
-            WhatsApp
-          </button>
+    return `
+      <article class="product-card reveal" data-product-id="${product.id}">
+        <div class="product-thumb">
+          <img src="${product.image}" alt="${product.name}" loading="lazy" />
         </div>
-      </div>
+        <div class="product-content">
+          <span class="badge-inline">${categoryText}</span>
+          <h3 class="mt-2">${product.name}</h3>
+          <p class="product-meta">${product.shortSpecs || product.description}</p>
+          <p class="product-price">${price}</p>
+          <div class="product-actions">
+            <a class="btn btn-soft" href="/pages/product-detail.html?id=${product.id}" data-i18n="cta_view_details">View Details</a>
+            ${includeQuickView ? `<button class="btn btn-soft" type="button" data-quickview="${product.id}" data-i18n="cta_quick_view">Quick View</button>` : ""}
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="${this.whatsappLink(product.name)}" data-i18n="cta_enquire_whatsapp">Enquire on WhatsApp</a>
+          </div>
+        </div>
+      </article>
     `;
-
-        return card;
-    }
-
-    /**
-     * Display products in container
-     */
-    displayProducts(container, products = null) {
-        const productsList = products || this.filteredProducts;
-        container.innerHTML = "";
-
-        if (productsList.length === 0) {
-            container.innerHTML =
-                '<p class="text-center">No products found.</p>';
-            return;
-        }
-
-        productsList.forEach((product, index) => {
-            const card = this.createProductCard(product);
-            card.style.animationDelay = `${index * 0.1}s`;
-            container.appendChild(card);
-        });
-    }
+  }
 }
 
-// Initialize globally
-const productsManager = new ProductsManager();
-
-// Export for module use
-if (typeof module !== "undefined" && module.exports) {
-    module.exports = ProductsManager;
-}
+const productStore = new ProductStore();
